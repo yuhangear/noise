@@ -1,0 +1,461 @@
+0 info it worked if it ends with ok
+1 verbose cli [ '/root/.nvm/versions/node/v6.17.1/bin/node',
+1 verbose cli   '/root/.nvm/versions/node/v6.17.1/bin/npm',
+1 verbose cli   'install' ]
+2 info using npm@3.10.10
+3 info using node@v6.17.1
+4 silly loadCurrentTree Starting
+5 silly install loadCurrentTree
+6 silly install readLocalPackageData
+7 silly install normalizeTree
+8 silly loadCurrentTree Finishing
+9 silly loadIdealTree Starting
+10 silly install loadIdealTree
+11 silly cloneCurrentTree Starting
+12 silly install cloneCurrentTreeToIdealTree
+13 silly cloneCurrentTree Finishing
+14 silly loadShrinkwrap Starting
+15 silly install loadShrinkwrap
+16 silly loadShrinkwrap Finishing
+17 silly loadAllDepsIntoIdealTree Starting
+18 silly install loadAllDepsIntoIdealTree
+19 silly fetchNamedPackageData bindings
+20 silly mapToRegistry name bindings
+21 silly mapToRegistry using default registry
+22 silly mapToRegistry registry https://registry.npmjs.org/
+23 silly mapToRegistry data Result {
+23 silly mapToRegistry   raw: 'bindings',
+23 silly mapToRegistry   scope: null,
+23 silly mapToRegistry   escapedName: 'bindings',
+23 silly mapToRegistry   name: 'bindings',
+23 silly mapToRegistry   rawSpec: '',
+23 silly mapToRegistry   spec: 'latest',
+23 silly mapToRegistry   type: 'tag' }
+24 silly mapToRegistry uri https://registry.npmjs.org/bindings
+25 silly fetchNamedPackageData nan
+26 silly mapToRegistry name nan
+27 silly mapToRegistry using default registry
+28 silly mapToRegistry registry https://registry.npmjs.org/
+29 silly mapToRegistry data Result {
+29 silly mapToRegistry   raw: 'nan',
+29 silly mapToRegistry   scope: null,
+29 silly mapToRegistry   escapedName: 'nan',
+29 silly mapToRegistry   name: 'nan',
+29 silly mapToRegistry   rawSpec: '',
+29 silly mapToRegistry   spec: 'latest',
+29 silly mapToRegistry   type: 'tag' }
+30 silly mapToRegistry uri https://registry.npmjs.org/nan
+31 verbose request uri https://registry.npmjs.org/bindings
+32 verbose request no auth needed
+33 info attempt registry request try #1 at 1:30:45 PM
+34 verbose request id 76d825b3fbcd5326
+35 http request GET https://registry.npmjs.org/bindings
+36 verbose request uri https://registry.npmjs.org/nan
+37 verbose request no auth needed
+38 info attempt registry request try #1 at 1:30:45 PM
+39 http request GET https://registry.npmjs.org/nan
+40 http 200 https://registry.npmjs.org/bindings
+41 verbose headers { date: 'Wed, 21 Feb 2024 05:30:45 GMT',
+41 verbose headers   'content-type': 'application/json',
+41 verbose headers   'transfer-encoding': 'chunked',
+41 verbose headers   connection: 'close',
+41 verbose headers   'cf-ray': '858c99608dc88d00-KIX',
+41 verbose headers   'cf-cache-status': 'HIT',
+41 verbose headers   'access-control-allow-origin': '*',
+41 verbose headers   age: '50',
+41 verbose headers   'cache-control': 'public, max-age=300',
+41 verbose headers   etag: 'W/"9a1ce20bca94296b0a4bebe0400bc9ea"',
+41 verbose headers   'last-modified': 'Mon, 10 Jul 2023 23:17:18 GMT',
+41 verbose headers   vary: 'accept-encoding, accept',
+41 verbose headers   server: 'cloudflare',
+41 verbose headers   'content-encoding': 'gzip' }
+42 silly get cb [ 200,
+42 silly get   { date: 'Wed, 21 Feb 2024 05:30:45 GMT',
+42 silly get     'content-type': 'application/json',
+42 silly get     'transfer-encoding': 'chunked',
+42 silly get     connection: 'close',
+42 silly get     'cf-ray': '858c99608dc88d00-KIX',
+42 silly get     'cf-cache-status': 'HIT',
+42 silly get     'access-control-allow-origin': '*',
+42 silly get     age: '50',
+42 silly get     'cache-control': 'public, max-age=300',
+42 silly get     etag: 'W/"9a1ce20bca94296b0a4bebe0400bc9ea"',
+42 silly get     'last-modified': 'Mon, 10 Jul 2023 23:17:18 GMT',
+42 silly get     vary: 'accept-encoding, accept',
+42 silly get     server: 'cloudflare',
+42 silly get     'content-encoding': 'gzip' } ]
+43 verbose get saving bindings to /root/.npm/registry.npmjs.org/bindings/.cache.json
+44 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+45 silly resolveWithNewModule bindings@1.5.0 checking installable status
+46 silly cache add args [ 'bindings@^1.5.0', null ]
+47 verbose cache add spec bindings@^1.5.0
+48 silly cache add parsed spec Result {
+48 silly cache add   raw: 'bindings@^1.5.0',
+48 silly cache add   scope: null,
+48 silly cache add   escapedName: 'bindings',
+48 silly cache add   name: 'bindings',
+48 silly cache add   rawSpec: '^1.5.0',
+48 silly cache add   spec: '>=1.5.0 <2.0.0',
+48 silly cache add   type: 'range' }
+49 silly addNamed bindings@>=1.5.0 <2.0.0
+50 verbose addNamed ">=1.5.0 <2.0.0" is a valid semver range for bindings
+51 silly addNameRange { name: 'bindings', range: '>=1.5.0 <2.0.0', hasData: false }
+52 silly mapToRegistry name bindings
+53 silly mapToRegistry using default registry
+54 silly mapToRegistry registry https://registry.npmjs.org/
+55 silly mapToRegistry data Result {
+55 silly mapToRegistry   raw: 'bindings',
+55 silly mapToRegistry   scope: null,
+55 silly mapToRegistry   escapedName: 'bindings',
+55 silly mapToRegistry   name: 'bindings',
+55 silly mapToRegistry   rawSpec: '',
+55 silly mapToRegistry   spec: 'latest',
+55 silly mapToRegistry   type: 'tag' }
+56 silly mapToRegistry uri https://registry.npmjs.org/bindings
+57 verbose addNameRange registry:https://registry.npmjs.org/bindings not in flight; fetching
+58 verbose get https://registry.npmjs.org/bindings not expired, no request
+59 silly addNameRange number 2 { name: 'bindings', range: '>=1.5.0 <2.0.0', hasData: true }
+60 silly addNameRange versions [ 'bindings',
+60 silly addNameRange   [ '0.0.1',
+60 silly addNameRange     '0.1.0',
+60 silly addNameRange     '0.1.1',
+60 silly addNameRange     '0.2.0',
+60 silly addNameRange     '0.2.1',
+60 silly addNameRange     '0.2.2',
+60 silly addNameRange     '0.2.3',
+60 silly addNameRange     '0.2.4',
+60 silly addNameRange     '0.3.0',
+60 silly addNameRange     '0.4.0',
+60 silly addNameRange     '1.0.0',
+60 silly addNameRange     '1.1.0',
+60 silly addNameRange     '1.1.1',
+60 silly addNameRange     '1.2.0',
+60 silly addNameRange     '1.2.1',
+60 silly addNameRange     '1.3.0',
+60 silly addNameRange     '1.3.1',
+60 silly addNameRange     '1.4.0',
+60 silly addNameRange     '1.5.0' ] ]
+61 silly addNamed bindings@1.5.0
+62 verbose addNamed "1.5.0" is a plain semver version for bindings
+63 silly mapToRegistry name bindings
+64 silly mapToRegistry using default registry
+65 silly mapToRegistry registry https://registry.npmjs.org/
+66 silly mapToRegistry data Result {
+66 silly mapToRegistry   raw: 'bindings',
+66 silly mapToRegistry   scope: null,
+66 silly mapToRegistry   escapedName: 'bindings',
+66 silly mapToRegistry   name: 'bindings',
+66 silly mapToRegistry   rawSpec: '',
+66 silly mapToRegistry   spec: 'latest',
+66 silly mapToRegistry   type: 'tag' }
+67 silly mapToRegistry uri https://registry.npmjs.org/bindings
+68 verbose addRemoteTarball https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz not in flight; adding
+69 verbose addRemoteTarball [ 'https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz',
+69 verbose addRemoteTarball   '10353c9e945334bc0511a6d90b38fbc7c9c504df' ]
+70 info retry fetch attempt 1 at 1:30:46 PM
+71 info attempt registry request try #1 at 1:30:46 PM
+72 http fetch GET https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz
+73 http 200 https://registry.npmjs.org/nan
+74 verbose headers { date: 'Wed, 21 Feb 2024 05:30:45 GMT',
+74 verbose headers   'content-type': 'application/json',
+74 verbose headers   'transfer-encoding': 'chunked',
+74 verbose headers   connection: 'close',
+74 verbose headers   'cf-ray': '858c9960894519f9-KIX',
+74 verbose headers   'cf-cache-status': 'REVALIDATED',
+74 verbose headers   'access-control-allow-origin': '*',
+74 verbose headers   'cache-control': 'public, max-age=300',
+74 verbose headers   etag: 'W/"24627cc96285194ee5b98f9a1072bc81"',
+74 verbose headers   'last-modified': 'Tue, 12 Sep 2023 12:29:59 GMT',
+74 verbose headers   vary: 'accept-encoding, accept',
+74 verbose headers   server: 'cloudflare',
+74 verbose headers   'content-encoding': 'gzip' }
+75 silly get cb [ 200,
+75 silly get   { date: 'Wed, 21 Feb 2024 05:30:45 GMT',
+75 silly get     'content-type': 'application/json',
+75 silly get     'transfer-encoding': 'chunked',
+75 silly get     connection: 'close',
+75 silly get     'cf-ray': '858c9960894519f9-KIX',
+75 silly get     'cf-cache-status': 'REVALIDATED',
+75 silly get     'access-control-allow-origin': '*',
+75 silly get     'cache-control': 'public, max-age=300',
+75 silly get     etag: 'W/"24627cc96285194ee5b98f9a1072bc81"',
+75 silly get     'last-modified': 'Tue, 12 Sep 2023 12:29:59 GMT',
+75 silly get     vary: 'accept-encoding, accept',
+75 silly get     server: 'cloudflare',
+75 silly get     'content-encoding': 'gzip' } ]
+76 verbose get saving nan to /root/.npm/registry.npmjs.org/nan/.cache.json
+77 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+78 silly resolveWithNewModule nan@2.18.0 checking installable status
+79 silly cache add args [ 'nan@^2.12.1', null ]
+80 verbose cache add spec nan@^2.12.1
+81 silly cache add parsed spec Result {
+81 silly cache add   raw: 'nan@^2.12.1',
+81 silly cache add   scope: null,
+81 silly cache add   escapedName: 'nan',
+81 silly cache add   name: 'nan',
+81 silly cache add   rawSpec: '^2.12.1',
+81 silly cache add   spec: '>=2.12.1 <3.0.0',
+81 silly cache add   type: 'range' }
+82 silly addNamed nan@>=2.12.1 <3.0.0
+83 verbose addNamed ">=2.12.1 <3.0.0" is a valid semver range for nan
+84 silly addNameRange { name: 'nan', range: '>=2.12.1 <3.0.0', hasData: false }
+85 silly mapToRegistry name nan
+86 silly mapToRegistry using default registry
+87 silly mapToRegistry registry https://registry.npmjs.org/
+88 silly mapToRegistry data Result {
+88 silly mapToRegistry   raw: 'nan',
+88 silly mapToRegistry   scope: null,
+88 silly mapToRegistry   escapedName: 'nan',
+88 silly mapToRegistry   name: 'nan',
+88 silly mapToRegistry   rawSpec: '',
+88 silly mapToRegistry   spec: 'latest',
+88 silly mapToRegistry   type: 'tag' }
+89 silly mapToRegistry uri https://registry.npmjs.org/nan
+90 verbose addNameRange registry:https://registry.npmjs.org/nan not in flight; fetching
+91 verbose get https://registry.npmjs.org/nan not expired, no request
+92 silly addNameRange number 2 { name: 'nan', range: '>=2.12.1 <3.0.0', hasData: true }
+93 silly addNameRange versions [ 'nan',
+93 silly addNameRange   [ '0.3.0-wip',
+93 silly addNameRange     '0.3.0-wip2',
+93 silly addNameRange     '0.3.0',
+93 silly addNameRange     '0.3.1',
+93 silly addNameRange     '0.3.2',
+93 silly addNameRange     '0.4.0',
+93 silly addNameRange     '0.4.1',
+93 silly addNameRange     '0.4.2',
+93 silly addNameRange     '0.4.3',
+93 silly addNameRange     '0.4.4',
+93 silly addNameRange     '0.5.0',
+93 silly addNameRange     '0.5.1',
+93 silly addNameRange     '0.5.2',
+93 silly addNameRange     '0.6.0',
+93 silly addNameRange     '0.7.0',
+93 silly addNameRange     '0.7.1',
+93 silly addNameRange     '0.8.0',
+93 silly addNameRange     '1.0.0',
+93 silly addNameRange     '1.1.0',
+93 silly addNameRange     '1.1.1',
+93 silly addNameRange     '1.1.2',
+93 silly addNameRange     '1.2.0',
+93 silly addNameRange     '1.3.0',
+93 silly addNameRange     '1.4.0',
+93 silly addNameRange     '1.4.1',
+93 silly addNameRange     '1.5.0',
+93 silly addNameRange     '1.4.2',
+93 silly addNameRange     '1.4.3',
+93 silly addNameRange     '1.5.1',
+93 silly addNameRange     '1.5.2',
+93 silly addNameRange     '1.6.0',
+93 silly addNameRange     '1.5.3',
+93 silly addNameRange     '1.6.1',
+93 silly addNameRange     '1.6.2',
+93 silly addNameRange     '1.7.0',
+93 silly addNameRange     '1.8.0',
+93 silly addNameRange     '1.8.1',
+93 silly addNameRange     '1.8.2',
+93 silly addNameRange     '1.8.3',
+93 silly addNameRange     '1.8.4',
+93 silly addNameRange     '1.9.0',
+93 silly addNameRange     '2.0.0',
+93 silly addNameRange     '2.0.1',
+93 silly addNameRange     '2.0.2',
+93 silly addNameRange     '2.0.3',
+93 silly addNameRange     '2.0.4',
+93 silly addNameRange     '2.0.5',
+93 silly addNameRange     '2.0.6',
+93 silly addNameRange     '2.0.7',
+93 silly addNameRange     '2.0.8',
+93 silly addNameRange     '2.0.9',
+93 silly addNameRange     '2.1.0',
+93 silly addNameRange     '2.2.0',
+93 silly addNameRange     '2.2.1',
+93 silly addNameRange     '2.3.0',
+93 silly addNameRange     '2.3.1',
+93 silly addNameRange     '2.3.2',
+93 silly addNameRange     '2.3.3',
+93 silly addNameRange     '2.3.4',
+93 silly addNameRange     '2.3.5',
+93 silly addNameRange     '2.4.0',
+93 silly addNameRange     '2.5.0',
+93 silly addNameRange     '2.5.1',
+93 silly addNameRange     '2.6.0',
+93 silly addNameRange     '2.6.1',
+93 silly addNameRange     '2.6.2',
+93 silly addNameRange     '2.7.0',
+93 silly addNameRange     '2.8.0',
+93 silly addNameRange     '2.9.1',
+93 silly addNameRange     '2.9.2',
+93 silly addNameRange     '2.10.0',
+93 silly addNameRange     '2.11.0',
+93 silly addNameRange     '2.11.1',
+93 silly addNameRange     '2.12.0',
+93 silly addNameRange     '2.12.1',
+93 silly addNameRange     '2.13.0',
+93 silly addNameRange     '2.13.1',
+93 silly addNameRange     '2.13.2',
+93 silly addNameRange     '2.14.0',
+93 silly addNameRange     '2.14.1',
+93 silly addNameRange     '2.14.2',
+93 silly addNameRange     '2.15.0',
+93 silly addNameRange     '2.16.0',
+93 silly addNameRange     '2.17.0',
+93 silly addNameRange     '2.18.0' ] ]
+94 silly addNamed nan@2.18.0
+95 verbose addNamed "2.18.0" is a plain semver version for nan
+96 silly mapToRegistry name nan
+97 silly mapToRegistry using default registry
+98 silly mapToRegistry registry https://registry.npmjs.org/
+99 silly mapToRegistry data Result {
+99 silly mapToRegistry   raw: 'nan',
+99 silly mapToRegistry   scope: null,
+99 silly mapToRegistry   escapedName: 'nan',
+99 silly mapToRegistry   name: 'nan',
+99 silly mapToRegistry   rawSpec: '',
+99 silly mapToRegistry   spec: 'latest',
+99 silly mapToRegistry   type: 'tag' }
+100 silly mapToRegistry uri https://registry.npmjs.org/nan
+101 verbose addRemoteTarball https://registry.npmjs.org/nan/-/nan-2.18.0.tgz not in flight; adding
+102 verbose addRemoteTarball [ 'https://registry.npmjs.org/nan/-/nan-2.18.0.tgz',
+102 verbose addRemoteTarball   '26a6faae7ffbeb293a39660e88a76b82e30b7554' ]
+103 info retry fetch attempt 1 at 1:30:46 PM
+104 info attempt registry request try #1 at 1:30:46 PM
+105 http fetch GET https://registry.npmjs.org/nan/-/nan-2.18.0.tgz
+106 http fetch 200 https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz
+107 silly fetchAndShaCheck shasum 10353c9e945334bc0511a6d90b38fbc7c9c504df
+108 verbose addTmpTarball /tmp/npm-9400-0f22f288/registry.npmjs.org/bindings/-/bindings-1.5.0.tgz not in flight; adding
+109 verbose addTmpTarball already have metadata; skipping unpack for bindings@1.5.0
+110 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+111 silly cache afterAdd bindings@1.5.0
+112 verbose afterAdd /root/.npm/bindings/1.5.0/package/package.json not in flight; writing
+113 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+114 verbose afterAdd /root/.npm/bindings/1.5.0/package/package.json written
+115 http fetch 200 https://registry.npmjs.org/nan/-/nan-2.18.0.tgz
+116 silly fetchAndShaCheck shasum 26a6faae7ffbeb293a39660e88a76b82e30b7554
+117 verbose addTmpTarball /tmp/npm-9400-0f22f288/registry.npmjs.org/nan/-/nan-2.18.0.tgz not in flight; adding
+118 verbose addTmpTarball already have metadata; skipping unpack for nan@2.18.0
+119 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+120 silly cache afterAdd nan@2.18.0
+121 verbose afterAdd /root/.npm/nan/2.18.0/package/package.json not in flight; writing
+122 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+123 verbose afterAdd /root/.npm/nan/2.18.0/package/package.json written
+124 silly fetchNamedPackageData file-uri-to-path
+125 silly mapToRegistry name file-uri-to-path
+126 silly mapToRegistry using default registry
+127 silly mapToRegistry registry https://registry.npmjs.org/
+128 silly mapToRegistry data Result {
+128 silly mapToRegistry   raw: 'file-uri-to-path',
+128 silly mapToRegistry   scope: null,
+128 silly mapToRegistry   escapedName: 'file-uri-to-path',
+128 silly mapToRegistry   name: 'file-uri-to-path',
+128 silly mapToRegistry   rawSpec: '',
+128 silly mapToRegistry   spec: 'latest',
+128 silly mapToRegistry   type: 'tag' }
+129 silly mapToRegistry uri https://registry.npmjs.org/file-uri-to-path
+130 verbose request uri https://registry.npmjs.org/file-uri-to-path
+131 verbose request no auth needed
+132 info attempt registry request try #1 at 1:30:47 PM
+133 http request GET https://registry.npmjs.org/file-uri-to-path
+134 http 200 https://registry.npmjs.org/file-uri-to-path
+135 verbose headers { date: 'Wed, 21 Feb 2024 05:30:48 GMT',
+135 verbose headers   'content-type': 'application/json',
+135 verbose headers   'transfer-encoding': 'chunked',
+135 verbose headers   connection: 'close',
+135 verbose headers   'cf-ray': '858c996f6b948335-KIX',
+135 verbose headers   'cf-cache-status': 'REVALIDATED',
+135 verbose headers   'access-control-allow-origin': '*',
+135 verbose headers   'cache-control': 'public, max-age=300',
+135 verbose headers   etag: 'W/"33f603859b0c60ad058e9ef7526cb765"',
+135 verbose headers   'last-modified': 'Mon, 10 Jul 2023 23:17:23 GMT',
+135 verbose headers   vary: 'accept-encoding, accept',
+135 verbose headers   server: 'cloudflare',
+135 verbose headers   'content-encoding': 'gzip' }
+136 silly get cb [ 200,
+136 silly get   { date: 'Wed, 21 Feb 2024 05:30:48 GMT',
+136 silly get     'content-type': 'application/json',
+136 silly get     'transfer-encoding': 'chunked',
+136 silly get     connection: 'close',
+136 silly get     'cf-ray': '858c996f6b948335-KIX',
+136 silly get     'cf-cache-status': 'REVALIDATED',
+136 silly get     'access-control-allow-origin': '*',
+136 silly get     'cache-control': 'public, max-age=300',
+136 silly get     etag: 'W/"33f603859b0c60ad058e9ef7526cb765"',
+136 silly get     'last-modified': 'Mon, 10 Jul 2023 23:17:23 GMT',
+136 silly get     vary: 'accept-encoding, accept',
+136 silly get     server: 'cloudflare',
+136 silly get     'content-encoding': 'gzip' } ]
+137 verbose get saving file-uri-to-path to /root/.npm/registry.npmjs.org/file-uri-to-path/.cache.json
+138 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+139 silly resolveWithNewModule file-uri-to-path@1.0.0 checking installable status
+140 silly cache add args [ 'file-uri-to-path@1.0.0', null ]
+141 verbose cache add spec file-uri-to-path@1.0.0
+142 silly cache add parsed spec Result {
+142 silly cache add   raw: 'file-uri-to-path@1.0.0',
+142 silly cache add   scope: null,
+142 silly cache add   escapedName: 'file-uri-to-path',
+142 silly cache add   name: 'file-uri-to-path',
+142 silly cache add   rawSpec: '1.0.0',
+142 silly cache add   spec: '1.0.0',
+142 silly cache add   type: 'version' }
+143 silly addNamed file-uri-to-path@1.0.0
+144 verbose addNamed "1.0.0" is a plain semver version for file-uri-to-path
+145 silly mapToRegistry name file-uri-to-path
+146 silly mapToRegistry using default registry
+147 silly mapToRegistry registry https://registry.npmjs.org/
+148 silly mapToRegistry data Result {
+148 silly mapToRegistry   raw: 'file-uri-to-path',
+148 silly mapToRegistry   scope: null,
+148 silly mapToRegistry   escapedName: 'file-uri-to-path',
+148 silly mapToRegistry   name: 'file-uri-to-path',
+148 silly mapToRegistry   rawSpec: '',
+148 silly mapToRegistry   spec: 'latest',
+148 silly mapToRegistry   type: 'tag' }
+149 silly mapToRegistry uri https://registry.npmjs.org/file-uri-to-path
+150 verbose addNameVersion registry:https://registry.npmjs.org/file-uri-to-path not in flight; fetching
+151 verbose get https://registry.npmjs.org/file-uri-to-path not expired, no request
+152 silly mapToRegistry name file-uri-to-path
+153 silly mapToRegistry using default registry
+154 silly mapToRegistry registry https://registry.npmjs.org/
+155 silly mapToRegistry data Result {
+155 silly mapToRegistry   raw: 'file-uri-to-path',
+155 silly mapToRegistry   scope: null,
+155 silly mapToRegistry   escapedName: 'file-uri-to-path',
+155 silly mapToRegistry   name: 'file-uri-to-path',
+155 silly mapToRegistry   rawSpec: '',
+155 silly mapToRegistry   spec: 'latest',
+155 silly mapToRegistry   type: 'tag' }
+156 silly mapToRegistry uri https://registry.npmjs.org/file-uri-to-path
+157 verbose addRemoteTarball https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz not in flight; adding
+158 verbose addRemoteTarball [ 'https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz',
+158 verbose addRemoteTarball   '553a7b8446ff6f684359c445f1e37a05dacc33dd' ]
+159 info retry fetch attempt 1 at 1:30:48 PM
+160 info attempt registry request try #1 at 1:30:48 PM
+161 http fetch GET https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz
+162 http fetch 200 https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz
+163 silly fetchAndShaCheck shasum 553a7b8446ff6f684359c445f1e37a05dacc33dd
+164 verbose addTmpTarball /tmp/npm-9400-0f22f288/registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz not in flight; adding
+165 verbose addTmpTarball already have metadata; skipping unpack for file-uri-to-path@1.0.0
+166 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+167 silly cache afterAdd file-uri-to-path@1.0.0
+168 verbose afterAdd /root/.npm/file-uri-to-path/1.0.0/package/package.json not in flight; writing
+169 verbose correctMkdir /root/.npm correctMkdir not in flight; initializing
+170 verbose afterAdd /root/.npm/file-uri-to-path/1.0.0/package/package.json written
+171 verbose stack Error: Unsupported URL Type: npm:vue-loader@^16.1.0
+171 verbose stack     at parseUrl (/root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/node_modules/npm-package-arg/npa.js:186:13)
+171 verbose stack     at npa (/root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/node_modules/npm-package-arg/npa.js:79:12)
+171 verbose stack     at doesChildVersionMatch (/root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/lib/install/deps.js:81:21)
+171 verbose stack     at /root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/lib/install/deps.js:46:29
+171 verbose stack     at /root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/lib/install/deps.js:107:5
+171 verbose stack     at zalgoSafe (/root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/node_modules/dezalgo/dezalgo.js:20:10)
+171 verbose stack     at finalize (/root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/node_modules/realize-package-specifier/index.js:39:5)
+171 verbose stack     at /root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/node_modules/realize-package-specifier/index.js:22:20
+171 verbose stack     at /root/.nvm/versions/node/v6.17.1/lib/node_modules/npm/node_modules/graceful-fs/polyfills.js:264:29
+171 verbose stack     at FSReqWrap.oncomplete (fs.js:123:15)
+172 verbose cwd /home/q/w2023/java_project/water_noise/water_theme-master
+173 error Linux 4.4.0-19041-Microsoft
+174 error argv "/root/.nvm/versions/node/v6.17.1/bin/node" "/root/.nvm/versions/node/v6.17.1/bin/npm" "install"
+175 error node v6.17.1
+176 error npm  v3.10.10
+177 error Unsupported URL Type: npm:vue-loader@^16.1.0
+178 error If you need help, you may report this error at:
+178 error     <https://github.com/npm/npm/issues>
+179 verbose exit [ 1, true ]

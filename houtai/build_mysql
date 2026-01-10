@@ -1,0 +1,54 @@
+CREATE DATABASE IF NOT EXISTS NoiseMonitoringSystem;
+USE NoiseMonitoringSystem;
+
+-- 用户信息表
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    role ENUM('管理员', '用户') NOT NULL,
+    community VARCHAR(100) NOT NULL,
+    permission_level INT NOT NULL ,
+    password VARCHAR(255) NOT NULL
+
+);
+
+-- 泵房信息表
+CREATE TABLE pump_rooms (
+    pump_id INT AUTO_INCREMENT PRIMARY KEY,
+    community_name VARCHAR(100) NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    latitude DECIMAL(10, 6) NOT NULL,
+    longitude DECIMAL(10, 6) NOT NULL,
+    soundproof_cover_count INT NOT NULL,
+    water_supply_type VARCHAR(100) NOT NULL,
+    pump_unit_count INT NOT NULL,
+    pump_rated_power DECIMAL(10, 2) NOT NULL,
+    total_devices INT NOT NULL,
+    online_devices INT NOT NULL
+);
+
+-- 设备管理表
+CREATE TABLE devices (
+    device_id INT AUTO_INCREMENT PRIMARY KEY,
+    device_name VARCHAR(100) NOT NULL,
+    device_type ENUM('麦克风阵列', '声级器', '振动传感器') NOT NULL,
+    device_threshold DECIMAL(10, 2) NOT NULL,
+    pump_id INT NOT NULL,
+    data_stream_url VARCHAR(255) NOT NULL,
+    send_type  VARCHAR(255) NOT NULL,
+    FOREIGN KEY (pump_id) REFERENCES pump_rooms(pump_id) ON DELETE CASCADE
+);
+
+
+-- 告警管理表
+CREATE TABLE alarms (
+    alarm_id INT AUTO_INCREMENT PRIMARY KEY,
+    alarm_content TEXT NOT NULL,
+    alarm_type VARCHAR(100) NOT NULL,
+    device_id INT NOT NULL,
+    alarm_level ENUM('低', '中', '高') NOT NULL,
+   alarm_people VARCHAR(50),
+    alarm_status ENUM('未处理', '已处理') NOT NULL,
+    start_date DATETIME NOT NULL,
+    end_date DATETIME
+);

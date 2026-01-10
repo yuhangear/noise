@@ -1,0 +1,13 @@
+
+# 忽略 Node.js 依赖目录
+node_modules/
+
+# 可选：额外忽略常见的 Node.js 项目无关文件
+.env                # 环境变量文件
+.env.local          # 本地环境变量
+npm-debug.log*      # npm 调试日志
+yarn-debug.log*     # yarn 调试日志
+yarn-error.log*     # yarn 错误日志
+dist/               # 打包后的构建目录（如果有）
+build/              # 构建目录（如果有）
+.DS_Store           # Mac 系统文件

@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+}
+
+html,
+body,
+#app,
+.wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'PingFang SC', "Helvetica Neue", Helvetica, "microsoft yahei", arial, STHeiTi, sans-serif;
+    font-family: puhui;
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10+ and Edge */
+    user-select: none; /* Standard syntax */
+}
+
+a {
+    text-decoration: none
+}
+
+
+.crumbs {
+    margin: 10rem 0;
+}
+
+.pagination {
+    margin: 20rem 0;
+    text-align: right;
+}
+
+.plugins-tips {
+    padding: 20rem 10rem;
+    margin-bottom: 20rem;
+}
+
+.el-button+.el-tooltip {
+    margin-left: 10rem;
+}
+
+.el-table tr:hover {
+    background: #f6faff;
+}
+
+.mgb20 {
+    margin-bottom: 20rem;
+}
+
+.move-enter-active,
+.move-leave-active {
+    transition: opacity .5s;
+}
+
+.move-enter,
+.move-leave {
+    opacity: 0;
+}
+
+
+/*BaseForm*/
+
+.form-box {
+    width: 600rem;
+}
+
+.form-box .line {
+    text-align: center;
+}
+
+.el-time-panel__content::after,
+.el-time-panel__content::before {
+    margin-top: -7rem;
+}
+
+.el-time-spinner__wrapper .el-scrollbar__wrap:not(.el-scrollbar__wrap--hidden-default) {
+    padding-bottom: 0;
+}
+
+
+/*Upload*/
+
+.pure-button {
+    width: 150rem;
+    height: 40rem;
+    line-height: 40rem;
+    text-align: center;
+    color: #fff;
+    border-radius: 3rem;
+}
+
+.g-core-image-corp-container .info-aside {
+    height: 45rem;
+}
+
+.el-upload--text {
+    background-color: #fff;
+    border: 1rem dashed #d9d9d9;
+    border-radius: 6rem;
+    box-sizing: border-box;
+    width: 360rem;
+    height: 180rem;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.el-upload--text .el-icon-upload {
+    font-size: 67rem;
+    color: #97a8be;
+    margin: 40rem 0 16rem;
+    line-height: 50rem;
+}
+
+.el-upload--text {
+    color: #97a8be;
+    font-size: 14rem;
+    text-align: center;
+}
+
+.el-upload--text em {
+    font-style: normal;
+}
+
+
+/*VueEditor*/
+
+.ql-container {
+    min-height: 400rem;
+}
+
+.ql-snow .ql-tooltip {
+    transform: translateX(117.5rem) translateY(10rem) !important;
+}
+
+.editor-btn {
+    margin-top: 20rem;
+}
+
+.el-button.el-is-disabled {
+    color: #bfcbd9;
+    cursor: not-allowed;
+    background-image: none;
+    background-color: #eef1f6;
+    border-color: #d1dbe5;
+}
+
+
+
+
+.v-note-wrapper .v-note-panel {
+    min-height: 500rem;
+}
+
+.el-button.is-disabled, .el-button.is-disabled:focus, .el-button.is-disabled:hover {
+    color: #bfcbd9;
+    cursor: not-allowed;
+    background-image: none;
+    background-color: #eef1f6;
+    border-color: #d1dbe5;
+  }
+
+  .el-table {
+    width: 100%;
+  }
+  .el-table__header-wrapper table,
+  .el-table__body-wrapper table {
+    width: 100% !important;
+  }
+  .el-table__body,
+  .el-table__footer,
+  .el-table__header {
+    table-layout: auto;
+  }
+  .el-tab-pane {
+    width: 100%;
+    height: 100%;
+  }
+  .el-tabs__content {
+    height: calc(100% - 40px);
+    box-sizing: border-box;
+  }
+  @font-face {
+    font-family: "puhui";
+    src: url("../fonts/AlibabaPuHuiTi-2-55-Regular.ttf");
+  }
+  @font-face {
+    font-family: "titi";
+    src: url("../fonts/PangMenZhengDaoBiaoTiTi-1.ttf");
+  }

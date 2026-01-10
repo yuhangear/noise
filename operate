@@ -1,0 +1,9 @@
+service postgresql restart
+nohup influxd > influxd.log 2>&1 &
+cd /home/q/project/pump/storage/audio
+nohup http-server -p 8124 > http-server.log 2>&1 &
+
+cd /home/q/project/pump/springCloud/trySpringCloud/try1
+nohup java -jar EurakaServer.jar > eurakaServer.log 2>&1 &
+nohup java -jar LearnServer.jar > learnServer.log 2>&1 &
+

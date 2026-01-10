@@ -1,0 +1,185 @@
+/* 页面 */
+.box {
+  width: 100%;
+  height: 100%;
+  min-height: 900px;
+  min-width: 1920px;
+  position: relative;
+  background-image: url("../background.jpg");
+  background-size: cover;
+}
+
+#header_info {
+  height: 70px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.486);
+}
+
+#slogan {
+  width: 800px;
+  height: 400px;
+  margin: 15% 10%
+}
+
+#wrap_box {
+  position: absolute;
+  top: 30%;
+  right: 15%;
+  width: 500px;
+  height: 550px;
+  z-index: 10;
+}
+
+#logoblue {
+  position: absolute;
+  z-index: 25;
+  top: calc(30% - 65px);
+  right: calc(15% + 186px);
+  border: 1px solid black;
+  width: 122px;
+  height: 122px;
+  background-color: white;
+  border: #93DEFE 5px solid;
+  border-radius: 150px;
+}
+
+#logoblue2 {
+  position: absolute;
+  z-index: 30;
+  overflow: hidden;
+  top: calc(30% - 60px);
+  right: calc(15% + 190px);
+  width: 122px;
+  height: 122px;
+  border-radius: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 页面中心登陆 */
+.loginbox {
+  box-shadow: 10px 8px #4388CE;
+  width: 100%;
+  height: 100%;
+  padding: 0px 0px 0px 0px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: white;
+}
+
+#copyright {
+  width: 100%;
+  text-align: center;
+  position: absolute;
+  bottom: 2%;
+  z-index: 10;
+  color: #000;
+  /* font-family:titi */
+}
+
+/* 左侧登陆图片 */
+.leftimg {
+  width: 60%;
+  float: left
+}
+
+/* 图片 */
+.imagebox {
+  object-fit: scale-down;
+  width: 100%;
+}
+
+#header-title {
+  width: 200px;
+  height: 100%;
+  float: left;
+  color: white;
+  margin-left: 20px;
+  font-family: titi;
+}
+
+
+/* 文字信息 */
+.wordinfo {
+  display: block;
+
+  width: 100%;
+}
+
+/* 标题 */
+.title {
+  font-weight: bold;
+  margin-top: 25%;
+  font-size: 25px;
+  color: #1E539E;
+  text-align: center;
+
+}
+
+/* 账号 */
+.name {
+  margin-top: 30px;
+  color: #1F549F;
+}
+
+/* 密码 */
+.pwd {
+  margin-top: 15px;
+  color: #1F549F;
+}
+
+/* 输入框 */
+.infoinput {
+  margin-top: 8px
+}
+
+/* 登陆按钮 */
+#loginbutton {
+  font-size: 20px;
+  background: #4c77b2;
+  width: 150px;
+  height: 50px;
+  line-height: 50px;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+  position: absolute;
+  bottom: 10%;
+  margin-left: calc(50% - 75px);
+  cursor: pointer;
+  /* margin-top: 15px !important;
+  width: 100% */
+}
+
+/* 记住密码选择框 */
+.checkpwd {
+  margin-top: 15px
+}
+
+.loginbox .el-input__inner {
+  border-radius: 4px;
+  border: 1px solid #dcdfe6;
+  height: 40px;
+  line-height: 40px;
+  padding: 0 15px;
+}
+
+/* 消息提示框 */
+.el-message .el-icon-info {
+  font-size: 14px;
+}
+
+.el-message__content {
+  font-size: 14px;
+}
+
+.el-message {
+  min-width: 380px;
+  padding: 15px 15px 15px 20px;
+}
+
+.loginbox .el-input__inner {
+
+  border: 1px solid #9EB4D5;
+  border-radius: 8px !important
+}
