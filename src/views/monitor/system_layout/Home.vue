@@ -5,7 +5,6 @@
     <v-head></v-head>
 
   <div class="container1">
-    <div class="head_div" >    <mHead />  <div class="new-div"></div> </div>
     <div class="content-box1"> 
       <div class="content"> 
         <transition name="move" mode="out-in"><!--過度動畫-->
@@ -134,36 +133,88 @@ export default {
 };
 </script>
 
-<style >
+<style scoped>
 /* 导入样式 */
 @import "../system_assets/css/home.css";
-.container1 {
-  display: flex;
+@import "../common_css/variables.css";
+
+.client_system {
+  width: 100%;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-tertiary);
 }
 
-.head_div {
-  flex: 0 0 auto;
-  bottom: 0;
-  
-  height: 100%;
+.container1 {
+  display: flex;
+  flex: 1;
+  height: calc(100% - 70px);
+  overflow: hidden;
 }
 
 .content-box1 {
-  margin-left: auto;
+  flex: 1;
   min-width: 1300px;
   width: 100%;
-
   left: 0px;
   right: 0;
-  top: 70px;
+  top: 0;
   bottom: 0;
   -webkit-transition: left 0.3s ease-in-out;
   transition: left 0.3s ease-in-out;
-  background: #f0f0f0;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+  box-sizing: border-box;
 }
 
 .new-div {
-flex-grow: 1;
+  flex-grow: 1;
+}
+
+/* 对话框样式优化 */
+.el-dialog {
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--box-shadow-dark);
+}
+
+.el-dialog__header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  border-bottom: none;
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-large) var(--border-radius-large) 0 0;
+}
+
+.el-dialog__title {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.el-dialog__headerbtn .el-dialog__close {
+  color: #ffffff;
+  font-size: var(--font-size-large);
+}
+
+.el-dialog__body {
+  padding: var(--spacing-lg);
+}
+
+.el-dialog__footer {
+  border-top: 1px solid var(--border-lighter);
+  padding: var(--spacing-lg);
+  background-color: var(--bg-secondary);
+}
+
+.dialog-footer .el-button {
+  min-width: 80px;
 }
 </style>

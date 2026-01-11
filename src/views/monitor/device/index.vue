@@ -439,86 +439,165 @@ export default {
 </script>
 
 <style scoped>
+@import "../common_css/variables.css";
+@import "../common_css/common.css";
+
 /* 整体容器样式 */
 .app-container {
-  background-color: white;
-  padding: 20px;
+  background-color: var(--bg-tertiary);
+  padding: var(--spacing-lg);
+  min-height: 100%;
+  box-sizing: border-box;
 }
 
 /* 卡片通用样式，用于筛选、表格和分页区域 */
 .filter-card,
 .table-card,
 .pagination-card {
-  margin-bottom: 20px;
-  border: 1px solid #ebeef5;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  margin-bottom: var(--spacing-lg);
+  border-radius: var(--border-radius-large);
+  transition: var(--transition-base);
+}
+
+.filter-card:hover,
+.table-card:hover {
+  box-shadow: var(--box-shadow-base);
 }
 
 /* 卡片头部样式 */
 .card-header {
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.card-header::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  background-color: var(--primary-color);
+  border-radius: 2px;
 }
 
 /* 筛选区域输入框和按钮样式 */
 .filter-item {
-  margin-right: 10px;
+  margin-right: var(--spacing-md);
 }
 
 /* 表格样式 */
 .el-table {
-  font-size: 14px;
-  border: 1px solid #ccc;
+  font-size: var(--font-size-base);
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
 }
 
 .el-table th {
-  font-weight: bold;
-  color: #333;
-  background-color: #eef5ff;
+  font-weight: 600;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary) !important;
+  font-size: var(--font-size-base);
+}
+
+.el-table td {
+  color: var(--text-regular);
+  font-size: var(--font-size-base);
 }
 
 /* 表格行悬停样式 */
-.hover-row:hover {
-  background-color: #f5f5f5;
+.el-table :deep(.el-table__row:hover) {
+  background-color: #f5f7fa;
+}
+
+.el-table :deep(.el-table--striped .el-table__body tr.el-table__row--striped td) {
+  background-color: #fafafa;
 }
 
 /* 分页区域样式 */
 .pagination-card {
-  padding: 10px;
+  padding: var(--spacing-md);
+  background-color: var(--bg-primary);
 }
 
 /* 对话框样式 */
 .el-dialog {
-  border-radius: 4px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--box-shadow-dark);
 }
 
 .el-dialog__header {
-  background-color: #eef5ff;
-  border-bottom: 1px solid #ebeef5;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  border-bottom: none;
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-large) var(--border-radius-large) 0 0;
 }
 
 .el-dialog__title {
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.el-dialog__headerbtn .el-dialog__close {
+  color: #ffffff;
+  font-size: var(--font-size-large);
 }
 
 .el-dialog__footer {
-  border-top: 1px solid #ebeef5;
-  padding: 15px;
+  border-top: 1px solid var(--border-lighter);
+  padding: var(--spacing-lg);
   text-align: right;
+  background-color: var(--bg-secondary);
 }
 
 /* 表单样式 */
 .el-form-item {
-  margin-bottom: 20px;
+  margin-bottom: var(--spacing-lg);
 }
 
 .el-form-item__label {
-  font-weight: bold;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
 }
+
+.el-input__inner,
+.el-select .el-input__inner {
+  border-radius: var(--border-radius-base);
+  border-color: var(--border-base);
+  transition: var(--transition-base);
+}
+
+.el-input__inner:focus,
+.el-select .el-input__inner:focus {
+  border-color: var(--primary-color);
+}
+
+/* 按钮样式优化 */
+.el-button--primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  border-radius: var(--border-radius-base);
+  transition: var(--transition-base);
+}
+
+.el-button--primary:hover {
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+.el-button--text {
+  color: var(--primary-color);
+  transition: var(--transition-base);
+}
+
+.el-button--text:hover {
+  color: var(--primary-light);
+}
+</style>
 
 /* 按钮样式 */
 /* .el-button {

@@ -1,141 +1,174 @@
 <template>
-  <el-container style="background-color: white; height: 100vh;">
-    <!-- 顶部选择器部分 -->
-    <el-container style="position: relative; margin: 10px; height: 100%;">
+  <div class="live-monitor-container">
+    <el-container class="main-container">
       <!-- 左侧部分 -->
-      <el-col :span="6">
-        <el-card style="height: 1252px">
+      <el-aside width="320px" class="left-aside">
+        <el-card class="left-card">
           <!-- 切换地点选择器 -->
-          <el-form :model="form" style="font-size: 22px; line-height: 40px; padding: 10px;">
-            <el-form-item label="切换地点:" prop="selectedLocation">
-              <el-select v-model="selectedLocation" @change="fetchPumpRoomInfo" style="width: 300px;">
-                <el-option v-for="pumpRoom in pumpRooms" :key="pumpRoom.pump_id" :label="pumpRoom.community_name" :value="pumpRoom.pump_id">
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </el-form>
+          <div class="card-section">
+            <h3 class="section-title">地点选择</h3>
+            <el-form :model="form" class="location-form">
+              <el-form-item label="切换地点" prop="selectedLocation" class="form-item-custom">
+                <el-select 
+                  v-model="selectedLocation" 
+                  @change="fetchPumpRoomInfo" 
+                  placeholder="请选择地点"
+                  class="full-width-select">
+                  <el-option 
+                    v-for="pumpRoom in pumpRooms" 
+                    :key="pumpRoom.pump_id" 
+                    :label="pumpRoom.community_name" 
+                    :value="pumpRoom.pump_id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-form>
+          </div>
 
           <!-- 泵房信息 -->
-          <el-card style="height: 35%; margin-top: 10px;">
-            <template #header>
-              <span style="font-size: 30px; color: dodgerblue;">泵房信息</span>
-            </template>
-            <el-row  >
-              <el-col >
-                <el-table :data="pumpRoomInfoTableData" border style="width: 100%;">
-                  <el-table-column prop="label" label="信息" width="120"></el-table-column>
-                  <el-table-column prop="value" label="详情"></el-table-column>
-                </el-table>
-              </el-col>
-            </el-row>
-          </el-card>
+          <div class="card-section">
+            <h3 class="section-title">泵房信息</h3>
+            <el-table 
+              :data="pumpRoomInfoTableData" 
+              border 
+              class="info-table"
+              size="small">
+              <el-table-column prop="label" label="信息项" width="110" align="center"></el-table-column>
+              <el-table-column prop="value" label="详情" align="left"></el-table-column>
+            </el-table>
+          </div>
 
           <!-- 设备统计 -->
-          <el-card style="height: 20%; margin-top: 10px;">
-            <template #header>
-              <span style="font-size: 30px; color: dodgerblue;">设备统计</span>
-            </template>
-            <el-row :gutter="20" style="padding: 20px;">
+          <div class="card-section">
+            <h3 class="section-title">设备统计</h3>
+            <el-row :gutter="12" class="stats-row">
               <el-col :span="8" v-for="stat in deviceStats" :key="stat.key">
-                <el-card style="text-align: center;">
-                  <!-- <img :src="stat.icon" style="width: 32px; height: 32px;"> -->
-                  <div style="font-size: 20px; margin-top: 10px;">{{ stat.value }}</div>
-                  <div style="font-size: 14px; color: #666;">{{ stat.desc }}</div>
-                </el-card>
+                <div class="stat-card">
+                  <div class="stat-value">{{ stat.value || 0 }}</div>
+                  <div class="stat-label">{{ stat.desc }}</div>
+                </div>
               </el-col>
             </el-row>
-          </el-card>
+          </div>
+
+          <!-- 噪声超阈值统计 -->
+          <div class="card-section">
+            <h3 class="section-title">噪声超阈值情况</h3>
+            <div 
+              id="threshold-overview-chart" 
+              class="threshold-chart-container">
+            </div>
+          </div>
 
           <!-- 地理位置 -->
-          <el-card style="height: auto; margin-top: 10px;">
-            <template #header>
-              <span style="font-size: 30px; color: dodgerblue;">地理位置</span>
-            </template>
-            <el-amap style="height: 330px;"
-              vid="amapContainer"
-              :zoom="zoom"
-              :events="events"
-              class="amapClass"
-            ></el-amap>
-          </el-card>
+          <div class="card-section">
+            <h3 class="section-title">地理位置</h3>
+            <div class="map-container">
+              <el-amap
+                vid="amapContainer"
+                :zoom="zoom"
+                :events="events"
+                class="amap-container"
+              ></el-amap>
+            </div>
+          </div>
         </el-card>
-      </el-col>
+      </el-aside>
 
       <!-- 右侧部分 -->
-      <el-col :span="18">
-        <el-card style="height: 1252px">
+      <el-main class="right-main">
+        <el-card class="right-card">
           <!-- 设备类型选择器 -->
-          <el-form :model="form" style="padding: 10px;">
-            <el-form-item label="设备类型:" prop="selectedType">
-              <el-select v-model="selectedType" @change="filterCharts" style="width: 20%;">
-                <el-option label="全部" value=""></el-option>
-                <!-- <el-option label="声级器" value="声级器"></el-option> -->
-                <el-option label="麦克风阵列" value="麦克风阵列"></el-option>
-                <el-option label="振动传感器" value="振动传感器"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-form>
+          <div class="filter-section">
+            <el-form :model="form" :inline="true" class="filter-form">
+              <el-form-item label="设备类型" prop="selectedType">
+                <el-select 
+                  v-model="selectedType" 
+                  @change="filterCharts" 
+                  placeholder="请选择设备类型"
+                  class="device-type-select">
+                  <el-option label="全部" value=""></el-option>
+                  <el-option label="麦克风阵列" value="麦克风阵列"></el-option>
+                  <el-option label="振动传感器" value="振动传感器"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-form>
+          </div>
 
           <!-- 设备列表 -->
-          <el-card v-for="(device, index) in filteredDevices" :key="device.device_id" :style="{ margin: '10px 0', minHeight: '520px' }" v-show="isDeviceVisible(index)">
-            <template #header>
-              <span style="font-size: 25px;">{{ device.device_name }} ({{ device.device_type }})</span>
-            </template>
-            <el-row :gutter="20" style="margin: 0;">
-              <!-- 左侧：实时数据仪表盘 -->
-              <el-col :span="8">
-                <el-card style="height: 470px;" shadow="never">
-                  <template #header>
-                    <span style="font-size: 18px; font-weight: bold;">实时数据 - Leq 仪表盘</span>
-                  </template>
-                  <div :id="'gauge-chart-' + device.device_id" style="width: 100%; height: 390px;"></div>
-                </el-card>
-              </el-col>
+          <div class="device-list">
+            <el-card 
+              v-for="(device, index) in filteredDevices" 
+              :key="device.device_id" 
+              class="device-card"
+              v-show="isDeviceVisible(index)">
+              <template #header>
+                <div class="device-header">
+                  <span class="device-name">{{ device.device_name }}</span>
+                  <el-tag :type="device.device_type === '麦克风阵列' ? 'primary' : 'success'" size="small">
+                    {{ device.device_type }}
+                  </el-tag>
+                </div>
+              </template>
+              <el-row :gutter="16" class="chart-row">
+                <!-- 左侧：实时数据仪表盘 -->
+                <el-col :span="8">
+                  <el-card class="chart-card" shadow="never">
+                    <template #header>
+                      <div class="chart-header">实时数据 - Leq 仪表盘</div>
+                    </template>
+                    <div 
+                      :id="'gauge-chart-' + device.device_id" 
+                      class="chart-container">
+                    </div>
+                  </el-card>
+                </el-col>
 
-              <!-- 中间：历史数据折线图 -->
-              <el-col :span="8">
-                <el-card style="height: 470px;" shadow="never">
-                  <template #header>
-                    <span style="font-size: 18px; font-weight: bold;">历史数据 - Leq 趋势图（最近20条）</span>
-                  </template>
-                  <div :id="'history-chart-' + device.device_id" style="width: 100%; height: 390px;"></div>
-                </el-card>
-              </el-col>
+                <!-- 中间：历史数据折线图 -->
+                <el-col :span="8">
+                  <el-card class="chart-card" shadow="never">
+                    <template #header>
+                      <div class="chart-header">历史数据 - Leq 趋势图（过去24小时）</div>
+                    </template>
+                    <div 
+                      :id="'history-chart-' + device.device_id" 
+                      class="chart-container">
+                    </div>
+                  </el-card>
+                </el-col>
 
-              <!-- 右侧：频率柱状图 -->
-              <el-col :span="8">
-                <el-card style="height: 470px;" shadow="never">
-                  <template #header>
-                    <span style="font-size: 18px; font-weight: bold;">频率分布图</span>
-                  </template>
-                  <div :id="'freq-chart-' + device.device_id" style="width: 100%; height: 390px;"></div>
-                </el-card>
-              </el-col>
-            </el-row>
-          </el-card>
+                <!-- 右侧：频率柱状图 -->
+                <el-col :span="8">
+                  <el-card class="chart-card" shadow="never">
+                    <template #header>
+                      <div class="chart-header">频率分布图</div>
+                    </template>
+                    <div 
+                      :id="'freq-chart-' + device.device_id" 
+                      class="chart-container">
+                    </div>
+                  </el-card>
+                </el-col>
+              </el-row>
+            </el-card>
+          </div>
 
-          <div style=" text-align: center; margin-bottom:10px">
-              <!-- 翻页组件 -->
+          <!-- 翻页组件 -->
+          <div class="pagination-wrapper">
               <el-pagination
                 :current-page="currentPage"
-                :page-sizes="[3]"
+                :page-sizes="[2]"
                 :page-size="itemsPerPage"
                 layout="prev, pager, next"
                 :total="filteredDevices.length"
                 @current-change="handleCurrentChange"
-                style="text-align: center; margin-bottom:10px"
-              >
-              </el-pagination>
-
-
+                class="device-pagination">
+            </el-pagination>
           </div>
-
-
-
         </el-card>
-      </el-col>
+      </el-main>
     </el-container>
-  </el-container>
+  </div>
 </template>
 
 <script>
@@ -180,15 +213,24 @@ export default {
       vzData: {},
       times: {},
       currentPage: 1,
-      itemsPerPage: 3,
+      itemsPerPage: 2,
       wsInstances: {},
       form: {},
       // 存储完整的设备数据
       deviceLatestData: {}, // { device_id: { time, data: {...} } }
       deviceHistoryData: {}, // { device_id: [{ time, data: {...} }] }，最多保存20条
+      device24hHistoryData: {}, // { device_id: [{ time, Leq }] }，24小时历史数据
+      use24hHistoryData: {}, // { device_id: boolean }，是否使用24小时历史数据
       frequencyChartInstances: {}, // 频率柱状图实例
       gaugeChartInstances: {}, // 仪表盘图表实例
-      historyChartInstances: {} // 历史数据折线图实例
+      historyChartInstances: {}, // 历史数据折线图实例
+      thresholdOverviewChart: null, // 噪声超阈值统计图表实例
+      // 噪声超阈值统计数据（写死的数据）
+      thresholdOverData: {
+        normal: 5,      // 正常设备数量
+        warning: 3,     // 警告（接近阈值）设备数量
+        exceed: 2       // 超过阈值设备数量
+      }
     };
   },
   mounted() {
@@ -207,6 +249,10 @@ export default {
     });
     // 先获取泵房信息，然后根据泵房信息获取设备
     this.fetchPumpRoomInfo();
+    // 初始化噪声超阈值图表
+    this.$nextTick(() => {
+      this.initThresholdOverviewChart();
+    });
   },
   beforeUnmount() {
     // 组件卸载前清理所有资源
@@ -214,12 +260,22 @@ export default {
     if (this.map) {
       this.map.destroy();
     }
+    if (this.thresholdOverviewChart) {
+      window.removeEventListener('resize', this.handleThresholdChartResize);
+      this.thresholdOverviewChart.dispose();
+      this.thresholdOverviewChart = null;
+    }
   },
   beforeDestroy() {
     // Vue 2 兼容性
     this.cleanupChartsAndWebSockets();
     if (this.map) {
       this.map.destroy();
+    }
+    if (this.thresholdOverviewChart) {
+      window.removeEventListener('resize', this.handleThresholdChartResize);
+      this.thresholdOverviewChart.dispose();
+      this.thresholdOverviewChart = null;
     }
   },
   computed: {
@@ -307,6 +363,43 @@ export default {
         }
       } catch (error) {
           console.error('获取设备列表失败:', error);
+      }
+    },
+    async fetch24hHistoryData(device) {
+      /**
+       * 查询过去24小时的历史数据
+       * 如果查询到数据，更新图表；如果没有，保持原功能
+       */
+      try {
+        const response = await axios.get('/api/influxdb/query_24h', {
+          params: {
+            device_id: device.device_id
+          }
+        });
+        
+        if (response.data.code === 0 && response.data.data && response.data.data.length > 0) {
+          // 查询到数据，使用24小时数据
+          const deviceIdKey = String(device.device_id);
+          this.$set(this.device24hHistoryData, deviceIdKey, response.data.data);
+          this.$set(this.use24hHistoryData, deviceIdKey, true);
+          
+          console.log(`设备 ${device.device_id} 查询到24小时历史数据:`, response.data.data.length, '条');
+          
+          // 更新历史数据图表
+          if (this.historyChartInstances[device.device_id]) {
+            this.renderHistoryChart(device, this.historyChartInstances[device.device_id], response.data.data, true);
+          }
+        } else {
+          // 没有查询到数据，保持原功能
+          const deviceIdKey = String(device.device_id);
+          this.$set(this.use24hHistoryData, deviceIdKey, false);
+          console.log(`设备 ${device.device_id} 未查询到24小时历史数据，使用实时数据`);
+        }
+      } catch (error) {
+        console.error(`设备 ${device.device_id} 查询24小时历史数据失败:`, error);
+        // 查询失败，保持原功能
+        const deviceIdKey = String(device.device_id);
+        this.$set(this.use24hHistoryData, deviceIdKey, false);
       }
     },
     async fetchPumpRoomInfo() {
@@ -401,6 +494,8 @@ export default {
       this.noise_times = {};
       this.deviceLatestData = {};
       this.deviceHistoryData = {};
+      this.device24hHistoryData = {};
+      this.use24hHistoryData = {};
       
       // 销毁频率图表实例
       Object.keys(this.frequencyChartInstances).forEach(deviceId => {
@@ -502,6 +597,9 @@ export default {
           } else {
             console.warn(`找不到历史数据折线图 DOM 元素: ${historyChartId}`);
           }
+          
+          // 查询24小时历史数据
+          this.fetch24hHistoryData(device);
           
           // 初始化 WebSocket 连接
           this.initWebSocket(device);
@@ -605,10 +703,11 @@ export default {
               this.renderGaugeChart(device, this.gaugeChartInstances[device.device_id], receivedData);
             }
 
-            // 更新历史数据折线图
-            if (this.historyChartInstances[device.device_id]) {
+            // 更新历史数据折线图（仅在未使用24小时数据时更新）
+            const deviceIdKey = String(device.device_id);
+            if (!this.use24hHistoryData[deviceIdKey] && this.historyChartInstances[device.device_id]) {
               const historyData = this.getHistoryData(device.device_id);
-              this.renderHistoryChart(device, this.historyChartInstances[device.device_id], historyData);
+              this.renderHistoryChart(device, this.historyChartInstances[device.device_id], historyData, false);
             }
             
             // 强制更新视图
@@ -770,6 +869,50 @@ export default {
     },
     handleCurrentChange(page) {
       this.currentPage = page;
+      // 翻页后，等待DOM更新，然后调整当前可见设备的图表尺寸
+      this.$nextTick(() => {
+        // 使用setTimeout确保DOM完全渲染完成
+        setTimeout(() => {
+          this.resizeVisibleCharts();
+        }, 100);
+      });
+    },
+    // 调整当前可见设备的图表尺寸
+    resizeVisibleCharts() {
+      const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+      const endIndex = startIndex + this.itemsPerPage;
+      const visibleDevices = this.filteredDevices.slice(startIndex, endIndex);
+      
+      visibleDevices.forEach(device => {
+        const deviceId = device.device_id;
+        
+        // 调整频率柱状图
+        if (this.frequencyChartInstances[deviceId]) {
+          try {
+            this.frequencyChartInstances[deviceId].resize();
+          } catch (error) {
+            console.error(`调整频率图表尺寸失败: ${deviceId}`, error);
+          }
+        }
+        
+        // 调整仪表盘图表
+        if (this.gaugeChartInstances[deviceId]) {
+          try {
+            this.gaugeChartInstances[deviceId].resize();
+          } catch (error) {
+            console.error(`调整仪表盘图表尺寸失败: ${deviceId}`, error);
+          }
+        }
+        
+        // 调整历史数据折线图
+        if (this.historyChartInstances[deviceId]) {
+          try {
+            this.historyChartInstances[deviceId].resize();
+          } catch (error) {
+            console.error(`调整历史数据折线图尺寸失败: ${deviceId}`, error);
+          }
+        }
+      });
     },
     set_location() {
       return this.devices;
@@ -1236,7 +1379,7 @@ export default {
       chart.setOption(option, true); // true 表示不合并，完全替换
     },
     // 渲染历史数据折线图（Leq 趋势）
-    renderHistoryChart(device, chart, historyData) {
+    renderHistoryChart(device, chart, historyData, is24hData = false) {
       if (!Array.isArray(historyData) || historyData.length === 0) {
         // 显示空图表
         chart.setOption({
@@ -1257,17 +1400,33 @@ export default {
       // 历史数据原始顺序：[旧, ..., 新]，反转后：[新, ..., 旧]，配合 xAxis.inverse 实现从右到左
       const times = historyData.slice().reverse().map(item => {
         const timeStr = item.time || '';
-        // 如果时间格式是 "YYYY-MM-DD HH:mm:ss"，只取时间部分
-        if (timeStr.includes(' ')) {
+        // 处理不同的时间格式
+        if (timeStr.includes('T')) {
+          // RFC3339格式：2024-01-01T12:00:00Z
+          const dateTime = timeStr.replace('Z', '').split('T');
+          if (dateTime.length > 1) {
+            return dateTime[1].split('.')[0]; // 取时间部分，去掉毫秒
+          }
+          return timeStr;
+        } else if (timeStr.includes(' ')) {
+          // 如果时间格式是 "YYYY-MM-DD HH:mm:ss"，只取时间部分
           return timeStr.split(' ')[1] || timeStr;
         }
         return timeStr;
       });
       
       const leqValues = historyData.slice().reverse().map(item => {
-        return item.data && typeof item.data.Leq !== 'undefined' && item.data.Leq !== null 
-          ? parseFloat(item.data.Leq) 
-          : 0;
+        if (is24hData) {
+          // 24小时数据格式：{ time, Leq }
+          return typeof item.Leq !== 'undefined' && item.Leq !== null 
+            ? parseFloat(item.Leq) 
+            : 0;
+        } else {
+          // 实时数据格式：{ time, data: { Leq } }
+          return item.data && typeof item.data.Leq !== 'undefined' && item.data.Leq !== null 
+            ? parseFloat(item.data.Leq) 
+            : 0;
+        }
       });
       
       // 计算平均值和最大值用于参考线
@@ -1388,49 +1547,355 @@ export default {
       };
       
       chart.setOption(option);
+    },
+    // 初始化噪声超阈值统计图表
+    initThresholdOverviewChart() {
+      const chartDom = document.getElementById('threshold-overview-chart');
+      if (!chartDom) {
+        console.warn('找不到噪声超阈值图表 DOM 元素');
+        return;
+      }
+      this.thresholdOverviewChart = echarts.init(chartDom);
+      this.renderThresholdOverviewChart();
+      // 监听窗口大小变化，自动调整图表尺寸
+      window.addEventListener('resize', this.handleThresholdChartResize);
+    },
+    // 处理图表窗口大小变化
+    handleThresholdChartResize() {
+      if (this.thresholdOverviewChart) {
+        this.thresholdOverviewChart.resize();
+      }
+    },
+    // 渲染噪声超阈值统计图表
+    renderThresholdOverviewChart() {
+      if (!this.thresholdOverviewChart) {
+        return;
+      }
+      
+      const data = this.thresholdOverData;
+      const total = data.normal + data.warning + data.exceed;
+      
+      const option = {
+        title: {
+          text: '噪声超阈值统计',
+          left: 'center',
+          top: '5%',
+          textStyle: {
+            fontSize: 14,
+            fontWeight: 'bold'
+          }
+        },
+        tooltip: {
+          trigger: 'item',
+          formatter: function(params) {
+            return params.name + '<br/>' + 
+                   params.marker + params.seriesName + ': ' + params.value + ' 次' + '<br/>' +
+                   '占比: ' + params.percent + '%';
+          }
+        },
+        legend: {
+          orient: 'horizontal',
+          bottom: '2%',
+          left: 'center',
+          itemWidth: 14,
+          itemHeight: 14,
+          textStyle: {
+            fontSize: 12
+          }
+        },
+        series: [
+          {
+            name: '设备数量',
+            type: 'pie',
+            radius: ['30%', '55%'],
+            center: ['50%', '55%'],
+            avoidLabelOverlap: false,
+            itemStyle: {
+              borderRadius: 8,
+              borderColor: '#fff',
+              borderWidth: 2
+            },
+            label: {
+              show: true,
+              formatter: function(params) {
+                return params.name + '\n' + params.value + '次';
+              },
+              fontSize: 12,
+              fontWeight: 'bold'
+            },
+            emphasis: {
+              label: {
+                show: true,
+                fontSize: 14,
+                fontWeight: 'bold'
+              },
+              itemStyle: {
+                shadowBlur: 10,
+                shadowOffsetX: 0,
+                shadowColor: 'rgba(0, 0, 0, 0.5)'
+              }
+            },
+            data: [
+              {
+                value: data.normal,
+                name: '正常',
+                itemStyle: {
+                  color: '#67C23A'
+                }
+              },
+              {
+                value: data.warning,
+                name: '警告',
+                itemStyle: {
+                  color: '#E6A23C'
+                }
+              },
+              {
+                value: data.exceed,
+                name: '超过阈值',
+                itemStyle: {
+                  color: '#F56C6C'
+                }
+              }
+            ]
+          }
+        ]
+      };
+      
+      this.thresholdOverviewChart.setOption(option);
     }
   }
 };
 </script>
 
-<style>
-.el-card {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-  transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+<style scoped>
+@import "../common_css/variables.css";
+@import "../common_css/common.css";
+
+.live-monitor-container {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-tertiary);
+  padding: var(--spacing-md);
+  box-sizing: border-box;
 }
-.el-card:hover {
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+
+.main-container {
+  height: 100%;
+  gap: var(--spacing-md);
 }
-.amapClass {
+
+.left-aside {
+  width: 320px !important;
+  height: 100%;
+}
+
+.left-card {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.card-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.card-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-md) 0;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.location-form {
+  margin-top: var(--spacing-md);
+}
+
+.form-item-custom {
+  margin-bottom: 0;
+}
+
+.form-item-custom :deep(.el-form-item__label) {
+  font-size: var(--font-size-base);
+  color: var(--text-regular);
+  font-weight: 500;
+  width: 90px !important;
+}
+
+.full-width-select {
+  width: 100%;
+}
+
+.info-table {
+  width: 100%;
+  margin-top: var(--spacing-md);
+}
+
+.info-table :deep(.el-table__header) {
+  background-color: var(--bg-secondary);
+}
+
+.stats-row {
+  margin-top: var(--spacing-md);
+}
+
+.stat-card {
+  text-align: center;
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--border-radius-large);
+  color: white;
+  transition: var(--transition-base);
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--box-shadow-base);
+}
+
+.stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-card:nth-child(3) {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stat-value {
+  font-size: var(--font-size-extra-large);
+  font-weight: bold;
+  margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+  font-size: var(--font-size-small);
+  opacity: 0.9;
+}
+
+.threshold-chart-container {
+  width: 100%;
+  height: 250px;
+  margin-top: var(--spacing-md);
+}
+
+.map-container {
+  width: 100%;
+  height: 300px;
+  margin-top: var(--spacing-md);
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.amap-container {
   width: 100%;
   height: 100%;
 }
-.el-form-item__label {
-    text-align: right;
-    float: left;
-    font-size: 24px;
-    color: #606266;
-    line-height: 40px;
-    padding: 0 12px 0 0;
-    box-sizing: border-box;
-}
-.el-tabs__item {
-  padding: 0 20px;
-  height: 40px;
-  box-sizing: border-box;
-  line-height: 40px;
-  display: inline-block;
-  list-style: none;
-  font-size: 24px;
-  font-weight: 500;
-  color: #303133;
-  position: relative;
-}
-.el-form-item__label {
-  font-size: 24px;
-}
-.el-input--small {
-  font-size: 20px;
+
+.right-main {
+  flex: 1;
+  padding: 0;
+  overflow-y: auto;
 }
 
+.right-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-section {
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-lighter);
+}
+
+.filter-form :deep(.el-form-item) {
+  margin-bottom: 0;
+}
+
+.filter-form :deep(.el-form-item__label) {
+  font-size: var(--font-size-base);
+  color: var(--text-regular);
+  font-weight: 500;
+}
+
+.device-type-select {
+  width: 200px;
+}
+
+.device-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.device-card {
+  margin-bottom: var(--spacing-lg);
+}
+
+.device-card:last-child {
+  margin-bottom: 0;
+}
+
+.device-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.device-name {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chart-row {
+  margin: 0;
+}
+
+.chart-card {
+  height: 100%;
+}
+
+.chart-header {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chart-container {
+  width: 100%;
+  height: 400px;
+  min-height: 400px;
+}
+
+.pagination-wrapper {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-lighter);
+  display: flex;
+  justify-content: center;
+}
+
+.device-pagination {
+  margin: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 1600px) {
+  .left-aside {
+    width: 280px !important;
+  }
+  
+  .chart-container {
+    height: 350px;
+    min-height: 350px;
+  }
+}
 </style>

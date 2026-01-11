@@ -1,81 +1,87 @@
 <template>
   <!-- 标题栏 -->
   <div class="headerbox">
-    <!-- logo图片 -->
-    <div class="logopart">
-      <img src="@/views/assets/img/logo.png" alt="Logo" style="width: 60px; float: left" />
-    </div>
-    <!-- 标题文字 -->
-    <div class="titlebox" style="font-weight: bold; width:300px;color: #15396b">
-      <!-- 主标题 -->
-      <span style=" font-size:28px " class="main_title">二次供水噪声监测系统</span>
-      <br />
-      <!-- 副标题 -->
-      <span class="sub_title">Noise Monitoring System</span>
-    </div>
-    <div id="mulu" style="display: inline-block; margin: 0 20px; margin-left: 100px; "> <!-- 添加水平间隔 -->
-      <mHead  />
+    <div class="header-content">
+      <!-- 左侧：Logo和标题 -->
+      <div class="header-left">
+        <!-- logo图片 -->
+        <div class="logopart">
+          <img src="@/views/assets/img/logo.png" alt="Logo" class="logo-img" />
+        </div>
+        <!-- 标题文字 -->
+        <div class="titlebox">
+          <!-- 主标题 -->
+          <span class="main_title">二次供水噪声监测系统</span>
       
-    </div>
+          <!-- 副标题 -->
+          <span class="sub_title">Noise Monitoring System</span>
+        </div>
+      </div>
 
-    <!-- 右侧全屏和用户信息 -->
-    <div class="header-right2">
-      <div class="header-user-con">
-        <div style="margin: 5px 8px 0 8px" @click="handleFullScreen">
-          <el-tooltip
-            effect="dark"
-            content="全屏"
-            placement="bottom"
-            v-if="!fullscreen"
-          >
-            <img :src="img4" alt="全屏" style="width: 21px; cursor: pointer" />
-          </el-tooltip>
-          <el-tooltip
-            effect="dark"
-            content="取消全屏"
-            placement="bottom"
-            v-else
-          >
-            <img :src="img5" alt="取消全屏" style="width: 21px; cursor: pointer" />
-          </el-tooltip>
-        </div>
+      <!-- 中间：菜单 -->
+      <div class="header-menu">
+        <mHead />
+      </div>
 
-        <div style="margin: 5px 8px 0 8px">
-          <el-tooltip effect="dark" content="设置" placement="bottom">
-            <img
-              :src="img6"
-              alt="设置"
-              style="width: 21px; cursor: pointer"
-              @click="routeTo(2)"
-            />
-          </el-tooltip>
+      <!-- 右侧：全屏和用户信息 -->
+      <div class="header-right">
+        <div class="header-user-con">
+          <div class="header-icon" @click="handleFullScreen">
+            <el-tooltip
+              effect="dark"
+              content="全屏"
+              placement="bottom"
+              v-if="!fullscreen"
+            >
+              <img :src="img4" alt="全屏" class="icon-img" />
+            </el-tooltip>
+            <el-tooltip
+              effect="dark"
+              content="取消全屏"
+              placement="bottom"
+              v-else
+            >
+              <img :src="img5" alt="取消全屏" class="icon-img" />
+            </el-tooltip>
+          </div>
+
+          <div class="header-icon">
+            <el-tooltip effect="dark" content="设置" placement="bottom">
+              <img
+                :src="img6"
+                alt="设置"
+                class="icon-img"
+                @click="routeTo(2)"
+              />
+            </el-tooltip>
+          </div>
+          <div class="header-icon">
+            <el-tooltip effect="dark" content="关于" placement="bottom">
+              <img :src="img2" alt="关于" class="icon-img" />
+            </el-tooltip>
+          </div>
+          <!-- 用户头像 -->
+          <div class="user-avator">
+            <img :src="img" alt="用户头像" />
+          </div>
+          <!-- 用户名下拉菜单 -->
+          <el-dropdown
+            class="user-name"
+            trigger="click"
+            @command="handleCommand"
+            popper-append-to-body="false"
+          >
+            <span class="el-dropdown-link">
+              <span>{{ username }}</span>
+              <i class="el-icon-caret-bottom"></i>
+            </span>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item command="userinfo">个人信息</el-dropdown-item>
+              <el-dropdown-item divided command="userlist">用户管理</el-dropdown-item>
+              <el-dropdown-item divided command="loginout">退出登录</el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
         </div>
-        <div style="margin: 5px 8px 0 8px">
-          <el-tooltip effect="dark" content="关于" placement="bottom">
-            <img :src="img2" alt="关于" style="width: 21px; cursor: pointer" />
-          </el-tooltip>
-        </div>
-        <!-- 用户头像 -->
-        <div class="user-avator">
-          <img :src="img" alt="用户头像" />
-        </div>
-        <!-- 用户名下拉菜单 -->
-        <el-dropdown
-          class="user-name"
-          trigger="click"
-          @command="handleCommand"
-          popper-append-to-body="false"
-        >
-          <span class="el-dropdown-link" style="cursor: pointer">
-            <span>{{ username }}</span>
-            <i class="el-icon-caret-bottom"></i>
-          </span>
-          <el-dropdown-menu slot="dropdown">
-            <el-dropdown-item command="userinfo">个人信息</el-dropdown-item>
-            <el-dropdown-item divided command="userlist">用户管理</el-dropdown-item>
-            <el-dropdown-item divided command="loginout">退出登录</el-dropdown-item>
-          </el-dropdown-menu>
-        </el-dropdown>
       </div>
     </div>
   </div>
@@ -180,5 +186,183 @@ export default {
 
 <style scoped>
 @import "../system_assets/css/header2.css";
+@import "../common_css/variables.css";
 
+.headerbox {
+  background-color: var(--bg-primary) !important;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 70px;
+  min-width: 1700px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-lighter);
+  box-shadow: var(--box-shadow-light);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 var(--spacing-lg);
+  gap: var(--spacing-lg);
+}
+
+/* 左侧：Logo和标题 */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.logopart {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.logo-img {
+  width: 60px;
+  height: auto;
+}
+
+.titlebox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: bold;
+  color: #15396b;
+  line-height: 1.4;
+}
+
+.main_title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sub_title {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: normal;
+}
+
+/* 中间：菜单 */
+.header-menu {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  margin: 0 var(--spacing-lg);
+}
+
+/* 右侧：用户信息 */
+.header-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.header-user-con {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: 100%;
+}
+
+.header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  border-radius: var(--border-radius-base);
+  transition: var(--transition-base);
+}
+
+.header-icon:hover {
+  background-color: var(--bg-secondary);
+}
+
+.icon-img {
+  width: 21px;
+  height: 21px;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.icon-img:hover {
+  opacity: 0.8;
+}
+
+.user-avator {
+  margin-left: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+}
+
+.user-avator img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--border-light);
+  transition: var(--transition-base);
+}
+
+.user-avator img:hover {
+  border-color: var(--primary-color);
+}
+
+.user-name {
+  margin-left: var(--spacing-sm);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  color: var(--text-regular);
+  transition: var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.user-name:hover {
+  color: var(--primary-color);
+}
+
+.el-dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-regular);
+  transition: var(--transition-base);
+}
+
+.el-dropdown-link:hover {
+  color: var(--primary-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 1920px) {
+  .titlebox {
+    width: auto;
+  }
+  
+  .main_title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 1600px) {
+  .main_title {
+    font-size: 18px;
+  }
+  
+  .sub_title {
+    font-size: 11px;
+  }
+}
 </style>

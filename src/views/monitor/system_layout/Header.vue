@@ -50,7 +50,7 @@
                 style="width: 28px; height: 28px; margin-right: 10px"
                 :src="item.index == activeId ? item.active : item.img"
               />
-              <span slot="title" style=" height: 28px ;font-size:24px ">{{ item.title }}</span>
+              <span slot="title" style="font-size: 16px; height: 28px;">{{ item.title }}</span>
             </el-menu-item>
           </template>
         </template>
@@ -185,32 +185,59 @@ export default {
 
 <style scoped>
 @import "../system_assets/css/header2.css";
+@import "../common_css/variables.css";
 
 .headerboxm {
-  background-color: #ffffff !important;
+  background-color: transparent !important;
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  height: 50px;
-  color: #0a0a0a;
+  height: 70px;
+  color: var(--text-primary);
 }
 
 .menubox {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
+  height: 100%;
+  width: 100%;
 
 }
 
 .el-menu {
   border-bottom: none;
+  background-color: transparent;
+  height: 100%;
+  width: 1000px;
+}
+
+.el-menu--horizontal {
+  border-bottom: none;
 }
 
 .el-menu-item,
 .el-submenu__title {
-  height: 50px;
-  line-height: 50px;
-  padding: 0 20px;
+  height: 70px;
+  line-height: 70px;
+  padding: 0 var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--text-regular);
+  transition: var(--transition-base);
+}
+
+.el-menu-item:hover,
+.el-submenu__title:hover {
+  color: var(--primary-color);
+  background-color: rgba(64, 158, 255, 0.1);
+}
+
+.el-menu-item.is-active,
+.el-submenu.is-active .el-submenu__title {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  background-color: rgba(64, 158, 255, 0.05);
 }
 
 .el-submenu__title {
@@ -220,5 +247,19 @@ export default {
 
 .el-submenu .el-menu-item {
   min-width: 180px;
+  height: 40px;
+  line-height: 40px;
+  font-size: var(--font-size-base);
+}
+
+.el-menu-item [class^=el-icon-],
+.el-submenu__title [class^=el-icon-] {
+  margin-right: var(--spacing-sm);
+  font-size: var(--font-size-large);
+}
+
+.el-submenu__icon-arrow {
+  margin-left: var(--spacing-xs);
+  font-size: var(--font-size-small);
 }
 </style>

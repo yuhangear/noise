@@ -24,7 +24,7 @@ def generate_noise_data(device_id):
         "device_id": device_id,
         "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "data": {
-            "Leq": round(random.uniform(50, 70), 2),
+            "Leq": round(random.uniform(50, 60), 2),
             "Leq31": round(random.uniform(30, 40), 1),
             "Leq62": round(random.uniform(30, 45), 1),
             "Leq125": round(random.uniform(40, 50), 1),
@@ -42,7 +42,7 @@ def generate_vibration_data(device_id):
         "device_id": device_id,
         "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "data": {
-            "Leq": round(random.uniform(55, 65), 2),
+            "Leq": round(random.uniform(50, 55), 2),
             "Leq20": round(random.uniform(30, 35), 1),
             "Leq50": round(random.uniform(30, 35), 1),
             "Leq200": round(random.uniform(40, 45), 1),

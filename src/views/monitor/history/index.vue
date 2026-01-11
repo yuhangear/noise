@@ -1,134 +1,189 @@
 <template>
-  <el-container style="height: 100%;">
-    <el-header id="his" height="80px" style="display: flex; justify-content: left; align-items: center; font-size: 24px;">
-      <el-form :inline="true" style="width: 100%;">
-        <el-row :gutter="20">
-          <el-col :span="4">
-            <el-form-item label="监测地点">
-              <el-select v-model="devicePlace" placeholder="请选择设备类型" @change="handleDevicePlaceChange">
-                <el-option
-                  v-for="item in pumpRooms"
-                  :key="item.pump_id"
-                  :label="item.community_name"
-                  :value="item.pump_id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="4">
-            <el-form-item label="监测类型">
-              <el-select v-model="deviceType" placeholder="请选择设备名称" @change="handleDeviceTypeChange">
-                <el-option
-                  v-for="item in deviceTypes"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="4">
-            <el-form-item label="状态">
-              <el-select v-model="stateType" placeholder="请选择状态">
-                <el-option
-                  v-for="item in stateTypes"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="4">
-            <el-form-item label="设备编号">
-              <el-select v-model="deviceCode" placeholder="请选择设备编号" @visible-change="onDeviceNumClick" @change="onDeviceNumChange">
-                <el-option
-                  v-for="item in deviceCodes"
-                  :key="item.device_id"
-                  :label="item.device_name"
-                  :value="item.device_id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="时间选择">
-              <el-date-picker
-                v-model="value2"
-                type="datetimerange"
-                align="right"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :default-time="['12:00:00', '08:00:00']"
-              >
-              </el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2">
-            <el-form-item>
-              <el-button type="primary" @click="get_wav">查询</el-button>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
-    </el-header>
-    <el-main id="my_main" style="height: 100%; padding: 10px; margin: 0px">
-      <el-card style="height: 100%;">
-        <el-tabs v-model="activeName" @tab-click="handleClick">
-          <el-tab-pane label="图表" name="first">
-            <!-- 噪声部分，根据 showNoise 变量决定是否显示 -->
-            <el-card v-show="showNoise" style="width: 100%; margin-bottom: 20px;">
-              <template #header>
-                <span style="font-size: 20px; color: black;">噪声变化图</span>
+  <div class="history-container">
+    <el-container class="history-layout">
+      <!-- 查询条件区域 -->
+      <el-header class="filter-header">
+        <el-card class="filter-card" shadow="never">
+          <template #header>
+            <div class="filter-header-title">
+              <i class="el-icon-search"></i>
+              <span>查询条件</span>
+            </div>
+          </template>
+          <el-form :inline="true" class="history-filter-form">
+            <el-row :gutter="16">
+              <el-col :span="6">
+                <el-form-item label="监测地点">
+                  <el-select 
+                    v-model="devicePlace" 
+                    placeholder="请选择监测地点" 
+                    @change="handleDevicePlaceChange"
+                    class="full-width-select"
+                    clearable>
+                    <el-option
+                      v-for="item in pumpRooms"
+                      :key="item.pump_id"
+                      :label="item.community_name"
+                      :value="item.pump_id"
+                    />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="6">
+                <el-form-item label="监测类型">
+                  <el-select 
+                    v-model="deviceType" 
+                    placeholder="请选择监测类型" 
+                    @change="handleDeviceTypeChange"
+                    class="full-width-select"
+                    clearable>
+                    <el-option
+                      v-for="item in deviceTypes"
+                      :key="item.value"
+                      :label="item.label"
+                      :value="item.value"
+                    />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="6">
+                <el-form-item label="设备编号">
+                  <el-select 
+                    v-model="deviceCode" 
+                    placeholder="请选择设备编号" 
+                    @visible-change="onDeviceNumClick" 
+                    @change="onDeviceNumChange"
+                    class="full-width-select"
+                    clearable>
+                    <el-option
+                      v-for="item in deviceCodes"
+                      :key="item.device_id"
+                      :label="item.device_name"
+                      :value="item.device_id"
+                    />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="6">
+                <el-form-item label="时间范围">
+                  <el-date-picker
+                    v-model="value2"
+                    type="datetimerange"
+                    align="right"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期"
+                    :default-time="['12:00:00', '08:00:00']"
+                    class="full-width-select"
+                    format="yyyy-MM-dd HH:mm:ss"
+                    value-format="yyyy-MM-dd HH:mm:ss">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+            </el-row>
+            <el-row :gutter="16" style="margin-top: 12px;">
+              <el-col :span="24" style="text-align: right;">
+                <el-button type="primary" icon="el-icon-search" @click="get_wav">查询</el-button>
+                <el-button icon="el-icon-refresh" @click="resetFilters">重置</el-button>
+              </el-col>
+            </el-row>
+          </el-form>
+        </el-card>
+      </el-header>
+      <!-- 内容区域 -->
+      <el-main class="content-main">
+        <el-card class="content-card">
+          <el-tabs v-model="activeName" @tab-click="handleClick" class="data-tabs">
+            <el-tab-pane label="数据图表" name="first">
+              <!-- 噪声部分，根据 showNoise 变量决定是否显示 -->
+              <template v-if="showNoise">
+                <el-card class="data-card" shadow="hover">
+                  <template #header>
+                    <div class="card-title">
+                      <i class="el-icon-data-line"></i>
+                      <span>噪声变化图</span>
+                    </div>
+                  </template>
+                  <div id="noiseChart" class="chart-wrapper"></div>
+                </el-card>
+                <el-card class="data-card" shadow="hover">
+                  <template #header>
+                    <div class="card-title">
+                      <i class="el-icon-document"></i>
+                      <span>噪声变化表</span>
+                    </div>
+                  </template>
+                  <div class="table-wrapper">
+                    <el-table 
+                      :data="noiseTableData" 
+                      class="data-table"
+                      :sticky-header="true"
+                      border
+                      stripe
+                      max-height="400">
+                      <el-table-column prop="time" label="时间" width="180" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq" label="Leq" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq31" label="Leq31" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq62" label="Leq62" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq125" label="Leq125" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq250" label="Leq250" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq500" label="Leq500" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq1000" label="Leq1000" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq2000" label="Leq2000" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq4000" label="Leq4000" width="100" align="center"></el-table-column>
+                    </el-table>
+                  </div>
+                </el-card>
               </template>
-              <div id="noiseChart" style="width: 100%; height: 400px;"></div>
-            </el-card>
-            <el-card v-show="showNoise" style="width: 100%;">
-              <template #header>
-                <span style="font-size: 20px; color: black;">噪声变化表</span>
+              
+              <!-- 振动部分，根据 showVibration 变量决定是否显示 -->
+              <template v-if="showVibration">
+                <el-card class="data-card" shadow="hover">
+                  <template #header>
+                    <div class="card-title">
+                      <i class="el-icon-data-line"></i>
+                      <span>振动变化图</span>
+                    </div>
+                  </template>
+                  <div id="vibrationChart" class="chart-wrapper"></div>
+                </el-card>
+                <el-card class="data-card" shadow="hover">
+                  <template #header>
+                    <div class="card-title">
+                      <i class="el-icon-document"></i>
+                      <span>振动变化表</span>
+                    </div>
+                  </template>
+                  <div class="table-wrapper">
+                    <el-table 
+                      :data="vibrationTableData" 
+                      class="data-table"
+                      :sticky-header="true"
+                      border
+                      stripe
+                      max-height="400">
+                      <el-table-column prop="time" label="时间" width="180" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq" label="Leq" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq20" label="Leq20" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq50" label="Leq50" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq200" label="Leq200" width="100" align="center"></el-table-column>
+                      <el-table-column prop="data_Leq500" label="Leq500" width="100" align="center"></el-table-column>
+                    </el-table>
+                  </div>
+                </el-card>
               </template>
-              <div style="overflow-y: scroll; height: 400px;">
-                <el-table :data="noiseTableData" style="width: 100%;" :sticky-header="true">
-                  <el-table-column prop="time" label="时间" width="150"></el-table-column>
-                  <el-table-column prop="data_Leq" label="Leq" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq31" label="Leq31" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq62" label="Leq62" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq125" label="Leq125" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq250" label="Leq250" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq500" label="Leq500" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq1000" label="Leq1000" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq2000" label="Leq2000" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq4000" label="Leq4000" width="80"></el-table-column>
-                </el-table>
-              </div>
-            </el-card>
-            <!-- 振动部分，根据 showVibration 变量决定是否显示 -->
-            <el-card v-show="showVibration" style="width: 100%; margin-bottom: 20px;">
-              <template #header>
-                <span style="font-size: 20px; color: black;">振动变化图</span>
-              </template>
-              <div id="vibrationChart" style="width: 100%; height: 400px;"></div>
-            </el-card>
-            <el-card v-show="showVibration" style="width: 100%;">
-              <template #header>
-                <span style="font-size: 20px; color: black;">振动变化表</span>
-              </template>
-              <div style="overflow-y: scroll; height: 400px;">
-                <el-table :data="vibrationTableData" style="width: 100%;" :sticky-header="true">
-                  <el-table-column prop="time" label="时间" width="150"></el-table-column>
-                  <el-table-column prop="data_Leq" label="Leq" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq20" label="Leq20" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq50" label="Leq50" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq200" label="Leq200" width="80"></el-table-column>
-                  <el-table-column prop="data_Leq500" label="Leq500" width="80"></el-table-column>
-                </el-table>
-              </div>
-            </el-card>
-          </el-tab-pane>
-        </el-tabs>
-      </el-card>
-    </el-main>
-  </el-container>
+              
+              <!-- 无数据提示 -->
+              <el-empty 
+                v-if="!showNoise && !showVibration" 
+                description="请选择设备并点击查询按钮获取数据"
+                :image-size="120">
+              </el-empty>
+            </el-tab-pane>
+          </el-tabs>
+        </el-card>
+      </el-main>
+    </el-container>
+  </div>
 </template>
 
 <script>
@@ -222,23 +277,35 @@ export default {
     };
   },
   watch: {
-    // 监听显示状态变化，当图表显示/隐藏时调整尺寸
-    showNoise(newVal) {
+    // 监听显示状态变化，当图表显示/隐藏时调整尺寸或销毁实例
+    showNoise(newVal, oldVal) {
       if (newVal) {
         this.$nextTick(() => {
           if (this.noiseMyChart) {
             this.noiseMyChart.resize();
           }
         });
+      } else if (oldVal && !newVal) {
+        // 当 showNoise 从 true 变为 false 时，销毁图表实例
+        if (this.noiseMyChart) {
+          this.noiseMyChart.dispose();
+          this.noiseMyChart = null;
+        }
       }
     },
-    showVibration(newVal) {
+    showVibration(newVal, oldVal) {
       if (newVal) {
         this.$nextTick(() => {
           if (this.vibrationMyChart) {
             this.vibrationMyChart.resize();
           }
         });
+      } else if (oldVal && !newVal) {
+        // 当 showVibration 从 true 变为 false 时，销毁图表实例
+        if (this.vibrationMyChart) {
+          this.vibrationMyChart.dispose();
+          this.vibrationMyChart = null;
+        }
       }
     }
   },
@@ -270,164 +337,167 @@ export default {
       const noiseChartElement = document.getElementById('noiseChart');
       const vibrationChartElement = document.getElementById('vibrationChart');
       
-      if (!noiseChartElement || !vibrationChartElement) {
-        console.warn('图表容器未找到，延迟初始化');
-        setTimeout(() => this.initCharts(), 100);
-        return;
-      }
-
       // 初始化噪声图表
-      if (!this.noiseMyChart) {
+      if (noiseChartElement) {
+        // 如果图表实例已存在，先销毁它（防止绑定到错误的 DOM）
+        if (this.noiseMyChart) {
+          this.noiseMyChart.dispose();
+          this.noiseMyChart = null;
+        }
+        // 创建新的图表实例
         this.noiseMyChart = echarts.init(noiseChartElement);
+        const noiseOption = {
+          title: {
+            text: ''
+          },
+          tooltip: {
+            trigger: 'axis'
+          },
+          legend: {
+            data: ['Leq', 'Leq31', 'Leq62', 'Leq125', 'Leq250', 'Leq500', 'Leq1000', 'Leq2000', 'Leq4000']
+          },
+          grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+          },
+          toolbox: {
+            feature: {
+              saveAsImage: {}
+            }
+          },
+          xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: []
+          },
+          yAxis: {
+            type: 'value',
+            min: 0,
+            max: 100
+          },
+          series: [
+            {
+              name: 'Leq',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq31',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq62',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq125',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq250',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq500',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq1000',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq2000',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq4000',
+              type: 'line',
+              data: []
+            }
+          ]
+        };
+        this.noiseMyChart.setOption(noiseOption);
       }
       
       // 初始化振动图表
-      if (!this.vibrationMyChart) {
+      if (vibrationChartElement) {
+        // 如果图表实例已存在，先销毁它（防止绑定到错误的 DOM）
+        if (this.vibrationMyChart) {
+          this.vibrationMyChart.dispose();
+          this.vibrationMyChart = null;
+        }
+        // 创建新的图表实例
         this.vibrationMyChart = echarts.init(vibrationChartElement);
+        const vibrationOption = {
+          title: {
+            text: ''
+          },
+          tooltip: {
+            trigger: 'axis'
+          },
+          legend: {
+            data: ['Leq', 'Leq20', 'Leq50', 'Leq200', 'Leq500']
+          },
+          grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+          },
+          toolbox: {
+            feature: {
+              saveAsImage: {}
+            }
+          },
+          xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: []
+          },
+          yAxis: {
+            type: 'value',
+            min: 0,
+            max: 100
+          },
+          series: [
+            {
+              name: 'Leq',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq20',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq50',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq200',
+              type: 'line',
+              data: []
+            },
+            {
+              name: 'Leq500',
+              type: 'line',
+              data: []
+            }
+          ]
+        };
+        this.vibrationMyChart.setOption(vibrationOption);
       }
-
-      const noiseOption = {
-        title: {
-          text: ''
-        },
-        tooltip: {
-          trigger: 'axis'
-        },
-        legend: {
-          data: ['Leq', 'Leq31', 'Leq62', 'Leq125', 'Leq250', 'Leq500', 'Leq1000', 'Leq2000', 'Leq4000']
-        },
-        grid: {
-          left: '3%',
-          right: '4%',
-          bottom: '3%',
-          containLabel: true
-        },
-        toolbox: {
-          feature: {
-            saveAsImage: {}
-          }
-        },
-        xAxis: {
-          type: 'category',
-          boundaryGap: false,
-          data: []
-        },
-        yAxis: {
-          type: 'value',
-          min: 0,
-          max: 100
-        },
-        series: [
-          {
-            name: 'Leq',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq31',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq62',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq125',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq250',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq500',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq1000',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq2000',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq4000',
-            type: 'line',
-            data: []
-          }
-        ]
-      };
-
-      const vibrationOption = {
-        title: {
-          text: ''
-        },
-        tooltip: {
-          trigger: 'axis'
-        },
-        legend: {
-          data: ['Leq', 'Leq20', 'Leq50', 'Leq200', 'Leq500']
-        },
-        grid: {
-          left: '3%',
-          right: '4%',
-          bottom: '3%',
-          containLabel: true
-        },
-        toolbox: {
-          feature: {
-            saveAsImage: {}
-          }
-        },
-        xAxis: {
-          type: 'category',
-          boundaryGap: false,
-          data: []
-        },
-        yAxis: {
-          type: 'value',
-          min: 0,
-          max: 100
-        },
-        series: [
-          {
-            name: 'Leq',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq20',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq50',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq200',
-            type: 'line',
-            data: []
-          },
-          {
-            name: 'Leq500',
-            type: 'line',
-            data: []
-          }
-        ]
-      };
-
-      this.noiseMyChart.setOption(noiseOption);
-      this.vibrationMyChart.setOption(vibrationOption);
     },
     handleResize() {
       // 窗口大小变化时，调整图表尺寸
@@ -659,45 +729,53 @@ export default {
           };
         });
 
-        // 更新噪声图表
-        const noiseXAxisData = noiseData.map(item => {
-          let timeStr = item.time || '';
-          if (timeStr.includes('T')) {
-            timeStr = timeStr.replace('T', ' ').replace('Z', '');
-            // 只显示时分秒
-            if (timeStr.includes(' ')) {
-              timeStr = timeStr.split(' ')[1] || timeStr;
+        // 使用 $nextTick 确保 DOM 渲染完成后再初始化图表
+        this.$nextTick(() => {
+          // 确保图表已初始化
+          this.initCharts();
+          
+          // 更新噪声图表
+          const noiseXAxisData = noiseData.map(item => {
+            let timeStr = item.time || '';
+            if (timeStr.includes('T')) {
+              timeStr = timeStr.replace('T', ' ').replace('Z', '');
+              // 只显示时分秒
+              if (timeStr.includes(' ')) {
+                timeStr = timeStr.split(' ')[1] || timeStr;
+              }
             }
-          }
-          return timeStr;
-        });
-        
-        const noiseSeriesData = [
-          { name: 'Leq', data: noiseData.map(item => item.Leq || null) },
-          { name: 'Leq31', data: noiseData.map(item => item.Leq31 || null) },
-          { name: 'Leq62', data: noiseData.map(item => item.Leq62 || null) },
-          { name: 'Leq125', data: noiseData.map(item => item.Leq125 || null) },
-          { name: 'Leq250', data: noiseData.map(item => item.Leq250 || null) },
-          { name: 'Leq500', data: noiseData.map(item => item.Leq500 || null) },
-          { name: 'Leq1000', data: noiseData.map(item => item.Leq1000 || null) },
-          { name: 'Leq2000', data: noiseData.map(item => item.Leq2000 || null) },
-          { name: 'Leq4000', data: noiseData.map(item => item.Leq4000 || null) }
-        ];
+            return timeStr;
+          });
+          
+          const noiseSeriesData = [
+            { name: 'Leq', data: noiseData.map(item => item.Leq || null) },
+            { name: 'Leq31', data: noiseData.map(item => item.Leq31 || null) },
+            { name: 'Leq62', data: noiseData.map(item => item.Leq62 || null) },
+            { name: 'Leq125', data: noiseData.map(item => item.Leq125 || null) },
+            { name: 'Leq250', data: noiseData.map(item => item.Leq250 || null) },
+            { name: 'Leq500', data: noiseData.map(item => item.Leq500 || null) },
+            { name: 'Leq1000', data: noiseData.map(item => item.Leq1000 || null) },
+            { name: 'Leq2000', data: noiseData.map(item => item.Leq2000 || null) },
+            { name: 'Leq4000', data: noiseData.map(item => item.Leq4000 || null) }
+          ];
 
-        this.noiseMyChart.setOption({
-          xAxis: {
-            data: noiseXAxisData
-          },
-          series: noiseSeriesData,
-          yAxis: {
-            type: 'value',
-            min: 0,
-            max: 100
+          if (this.noiseMyChart) {
+            this.noiseMyChart.setOption({
+              xAxis: {
+                data: noiseXAxisData
+              },
+              series: noiseSeriesData,
+              yAxis: {
+                type: 'value',
+                min: 0,
+                max: 100
+              }
+            });
+            
+            // 数据更新后，调整图表尺寸
+            this.resizeCharts();
           }
         });
-        
-        // 数据更新后，调整图表尺寸
-        this.resizeCharts();
       } else {
         this.showNoise = false;
       }
@@ -725,41 +803,49 @@ export default {
           };
         });
 
-        // 更新振动图表
-        const vibrationXAxisData = vibrationData.map(item => {
-          let timeStr = item.time || '';
-          if (timeStr.includes('T')) {
-            timeStr = timeStr.replace('T', ' ').replace('Z', '');
-            // 只显示时分秒
-            if (timeStr.includes(' ')) {
-              timeStr = timeStr.split(' ')[1] || timeStr;
+        // 使用 $nextTick 确保 DOM 渲染完成后再初始化图表
+        this.$nextTick(() => {
+          // 确保图表已初始化
+          this.initCharts();
+          
+          // 更新振动图表
+          const vibrationXAxisData = vibrationData.map(item => {
+            let timeStr = item.time || '';
+            if (timeStr.includes('T')) {
+              timeStr = timeStr.replace('T', ' ').replace('Z', '');
+              // 只显示时分秒
+              if (timeStr.includes(' ')) {
+                timeStr = timeStr.split(' ')[1] || timeStr;
+              }
             }
-          }
-          return timeStr;
-        });
-        
-        const vibrationSeriesData = [
-          { name: 'Leq', data: vibrationData.map(item => item.Leq || null) },
-          { name: 'Leq20', data: vibrationData.map(item => item.Leq20 || null) },
-          { name: 'Leq50', data: vibrationData.map(item => item.Leq50 || null) },
-          { name: 'Leq200', data: vibrationData.map(item => item.Leq200 || null) },
-          { name: 'Leq500', data: vibrationData.map(item => item.Leq500 || null) }
-        ];
+            return timeStr;
+          });
+          
+          const vibrationSeriesData = [
+            { name: 'Leq', data: vibrationData.map(item => item.Leq || null) },
+            { name: 'Leq20', data: vibrationData.map(item => item.Leq20 || null) },
+            { name: 'Leq50', data: vibrationData.map(item => item.Leq50 || null) },
+            { name: 'Leq200', data: vibrationData.map(item => item.Leq200 || null) },
+            { name: 'Leq500', data: vibrationData.map(item => item.Leq500 || null) }
+          ];
 
-        this.vibrationMyChart.setOption({
-          xAxis: {
-            data: vibrationXAxisData
-          },
-          series: vibrationSeriesData,
-          yAxis: {
-            type: 'value',
-            min: 0,
-            max: 100
+          if (this.vibrationMyChart) {
+            this.vibrationMyChart.setOption({
+              xAxis: {
+                data: vibrationXAxisData
+              },
+              series: vibrationSeriesData,
+              yAxis: {
+                type: 'value',
+                min: 0,
+                max: 100
+              }
+            });
+            
+            // 数据更新后，调整图表尺寸
+            this.resizeCharts();
           }
         });
-        
-        // 数据更新后，调整图表尺寸
-        this.resizeCharts();
       } else {
         this.showVibration = false;
       }
@@ -767,6 +853,26 @@ export default {
       if (noiseData.length === 0 && vibrationData.length === 0) {
         this.$message.warning('未识别到有效数据');
       }
+    },
+    resetFilters() {
+      this.devicePlace = '';
+      this.deviceType = '';
+      this.deviceCode = '';
+      this.stateType = '';
+      this.value2 = null;
+      // 先销毁图表实例，再设置显示状态为 false
+      if (this.noiseMyChart) {
+        this.noiseMyChart.dispose();
+        this.noiseMyChart = null;
+      }
+      if (this.vibrationMyChart) {
+        this.vibrationMyChart.dispose();
+        this.vibrationMyChart = null;
+      }
+      this.showNoise = false;
+      this.showVibration = false;
+      this.noiseTableData = [];
+      this.vibrationTableData = [];
     },
     search() {
       console.log('查询');
@@ -796,53 +902,158 @@ export default {
 }
 </script>
 
-<style>
-#his {
-  background-color: #ffffff;
+<style scoped>
+@import "../common_css/variables.css";
+@import "../common_css/common.css";
+
+.history-container {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-tertiary);
+  padding: var(--spacing-md);
   box-sizing: border-box;
-  flex-shrink: 0;
-  text-align: left;
 }
 
-#my_main {
-  background-color: #ffffff;
-  box-sizing: border-box;
-  flex-shrink: 0;
+.history-layout {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-.el-form-item--mini.el-form-item,
-.el-form-item--small.el-form-item {
-  margin-bottom: 0px;
+.filter-header {
+  height: auto !important;
+  padding: 0;
+  margin-bottom: var(--spacing-md);
 }
 
-.el-table th {
-  background-color: #f3f3f3!important;
+.filter-card {
+  border-radius: var(--border-radius-large);
 }
 
-.el-form-item__label {
-  font-size: 20px;
+.filter-header-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
-.el-input--small {
-  font-size: 18px;
+.filter-header-title i {
+  color: var(--primary-color);
+  font-size: var(--font-size-large);
 }
 
-.el-tabs__item {
-  padding: 0 20px;
-  height: 40px;
-  box-sizing: border-box;
-  line-height: 40px;
-  display: inline-block;
-  list-style: none;
-  font-size: 20px;
+.history-filter-form {
+  padding: var(--spacing-md) 0;
+}
+
+.history-filter-form :deep(.el-form-item) {
+  margin-bottom: 0;
+}
+
+.history-filter-form :deep(.el-form-item__label) {
+  font-size: var(--font-size-base);
+  color: var(--text-regular);
   font-weight: 500;
-  color: #303133;
-  position: relative;
+  width: 90px;
 }
 
-.el-card {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12)!important;
-  border: 1px solid #ebeef5!important;
-  margin-bottom: 15px;
+.full-width-select {
+  width: 100%;
+}
+
+.content-main {
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+}
+
+.content-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.data-tabs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.data-tabs :deep(.el-tabs__header) {
+  margin-bottom: var(--spacing-md);
+}
+
+.data-tabs :deep(.el-tabs__item) {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  padding: 0 var(--spacing-lg);
+  height: 40px;
+  line-height: 40px;
+}
+
+.data-tabs :deep(.el-tabs__content) {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.data-card {
+  margin-bottom: var(--spacing-lg);
+}
+
+.data-card:last-child {
+  margin-bottom: 0;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-h4);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-title i {
+  color: var(--primary-color);
+  font-size: var(--font-size-large);
+}
+
+.chart-wrapper {
+  width: 100%;
+  height: 400px;
+  min-height: 400px;
+}
+
+.table-wrapper {
+  width: 100%;
+}
+
+.data-table {
+  width: 100%;
+}
+
+.data-table :deep(.el-table__header) {
+  background-color: var(--bg-secondary);
+}
+
+.data-table :deep(.el-table th) {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.data-table :deep(.el-table--striped .el-table__body tr.el-table__row--striped td) {
+  background-color: #fafafa;
+}
+
+.data-table :deep(.el-table__row:hover) {
+  background-color: #f5f7fa;
+}
+
+/* 空状态样式 */
+.el-empty {
+  padding: var(--spacing-xxl) 0;
 }
 </style>

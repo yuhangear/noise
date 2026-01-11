@@ -1,12 +1,17 @@
+@import "./variables.css";
+
 .view_box {
   overflow: auto;
   width: 100%;
   min-width: 1700px;
   height: 100%;
   min-height: 862px;
-  padding: 20px;
+  padding: var(--spacing-lg);
   box-sizing: border-box;
-  color: #606266;
+  color: var(--text-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  background-color: var(--bg-tertiary);
 }
 
 .merchant_view_box {
@@ -16,7 +21,10 @@
   height: 100%;
   min-height: 700px;
   box-sizing: border-box;
-  color: #606266;
+  color: var(--text-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  background-color: var(--bg-tertiary);
 }
 .el-menu{
   width: 300px;
@@ -40,24 +48,60 @@
   float: left;
 }
 .el-card {
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15) !important;
+  box-shadow: var(--box-shadow-light) !important;
+  border: 1px solid var(--border-lighter) !important;
+  border-radius: var(--border-radius-large) !important;
+  transition: var(--transition-base);
+}
+
+.el-card:hover {
+  box-shadow: var(--box-shadow-base) !important;
 }
 
 .el-breadcrumb {
-  margin-bottom: 15px;
-  font-size: 12px;
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
 }
 
 .el-table {
-  margin-top: 15px;
-  font-size: 12px;
+  margin-top: var(--spacing-md);
+  font-size: var(--font-size-small);
   min-height: 300px;
   width: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+}
+
+.el-table th {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: var(--font-size-base);
+}
+
+.el-table td {
+  color: var(--text-regular);
+}
+
+.el-table--border::after,
+.el-table--border::before,
+.el-table--border td,
+.el-table--border th {
+  border-color: var(--border-light);
 }
 
 .el-form-item {
   padding: 0 !important;
   border: none !important;
+  margin-bottom: var(--spacing-md);
+}
+
+.el-form-item__label {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: var(--font-size-base);
 }
 
 .merchant-card {
@@ -108,8 +152,11 @@
   display: block !important;
   border: true !important;
 }
-.el-form-item__label{
+.el-form-item__label {
   white-space: nowrap;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: var(--font-size-base);
 }
 .el-image .el-image__inner{
   width: 40px;
